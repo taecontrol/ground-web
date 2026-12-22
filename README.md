@@ -6,4 +6,4 @@ Use Node.js 24 or later and npm. Run `npm ci`, then `npm run dev` for a local Cl
 
 Edit the two language files in `src` together. Run `npx playwright install chromium` once, or set `CHROMIUM_PATH` to a local Chromium executable. Run `npm test` to build and test both languages.
 
-`npm run build` writes the static site to `dist`. Once you sign in with `npx wrangler login` and confirm the target account with `npx wrangler whoami`, `npm run deploy` publishes those files to the ground-web Worker. For the first release, configure ground.taecontrol.com as its custom domain in Cloudflare before sharing the site.
+`npm run build` writes the static site to `dist`. Sign in with `npx wrangler login` and check the account with `npx wrangler whoami`. If you have access to multiple accounts, set `CLOUDFLARE_ACCOUNT_ID` to the account that owns `taecontrol.com`. Run `npm run deploy` to publish the site at [ground.taecontrol.com](https://ground.taecontrol.com).
