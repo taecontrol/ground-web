@@ -48,7 +48,7 @@ for (const [lang, path] of [["en", "/"], ["es", "/es"]]) {
     assert.equal(await page.locator("#faq summary").count(), 5);
     await page.locator("summary").last().click();
     assert.match(await page.locator("details[open] p").innerText(), /Apache 2.0/);
-    assert.equal(await page.locator(".actions a").first().getAttribute("href"), "https://github.com/taecontrol/ground#install");
+    assert.equal(await page.locator(".actions a").first().getAttribute("href"), lang === "en" ? "/docs" : "/es/docs");
     await page.click(".end .lang");
     assert.notEqual(await page.locator("html").getAttribute("lang"), lang);
   });

@@ -236,7 +236,6 @@ details[open] svg { rotate: 45deg; }
   .source-note, .agent { width: 94%; }
 }
 @media (max-width: 58rem) {
-  .top nav .wide-link { display: none; }
   .split { grid-template-columns: 1fr; gap: 3rem; }
   .exchange { width: min(100%,37rem); margin: 0 auto; }
   .source-note, .agent { width: 85%; }
@@ -366,4 +365,13 @@ details[open] svg { rotate: 45deg; }
   dialog { max-width: 97vw; max-height: 94svh; background: var(--light); }
   dialog img { width: 95vw; max-height: none; }
   dialog button { position: fixed; top: 4svh; right: 4vw; }
+}
+
+@media (max-width: 70rem) {
+  .top nav .wide-link { display: none; }
+}
+@media (max-width: 27rem) {
+  .top nav a { padding-inline: .4rem; }
+  .top nav .lang { font-size: 0; }
+  .top nav .lang::before { content: attr(lang); text-transform: uppercase; font-size: 1rem; }
 }

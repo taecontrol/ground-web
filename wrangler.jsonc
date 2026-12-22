@@ -1,4 +1,5 @@
 {
+  "main": "worker.js",
   "name": "ground-web",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
@@ -7,6 +8,8 @@
     { "pattern": "ground.taecontrol.com", "custom_domain": true }
   ],
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/docs", "/docs/*", "/es/docs", "/es/docs/*"],
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",

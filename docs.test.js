@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { readFileSync, readdirSync } from "node:fs";
+import { unstable_dev } from "wrangler";
+import { chromium } from "playwright";
+
+let worker, browser, origin;
+before(async () => {
+  worker = await unstable_dev("worker.js", {port: 0, persist: false, logLevel: "error", experimental: {disableExperimentalWarning: true}});
+  origin = "http://127.0.0.1:" + worker.port;
+  browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+});
+after(async () => {
+  await browser?.close();
+  await worker?.stop();
+});
+
+for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
+  const base = prefix + "/docs/0.2/";
+  test(lang + " keeps one article URL for HTML, raw Markdown and clients without a preference", async () => {
+    const entry = await fetch(origin + prefix + "/docs", {redirect: "manual"});
+    assert.equal(entry.status, 302);
+    assert.equal(new URL(entry.headers.get("location")).pathname, base + "installation");
+    const names = readdirSync("dist" + base).filter(name => name.endsWith(".md"));
+    const index = await (await fetch(origin + prefix + "/llms.txt")).text();
+    assert.equal(names.length, 19);
+    for (const file of names) assert.ok(index.includes(base + file), file);
+    for (const file of names) {
+      const url = origin + base + file.slice(0, -3);
+      const md = readFileSync("dist" + base + file, "utf8");
+      assert.doesNotMatch(md, /<nav|<button|data:image|Ver Markdown|View Markdown|\{#/);
+      for (const [suffix, accept, type] of [
+        ["", "text/html, */*;q=0.8", "text/html"],
+        ["", "text/markdown", "text/markdown"],
+        ["", "*/*", "text/markdown"],
+        [".md", "text/html", "text/markdown"],
+      ]) {
+        const response = await fetch(url + suffix, {headers: {accept}});
+        assert.equal(response.status, 200, url + suffix);
+        assert.ok(response.headers.get("content-type").startsWith(type), url + suffix);
+        const body = await response.text();
+        if (type === "text/markdown") assert.equal(body, md);
+        else {
+          assert.ok(body.includes('<html lang="' + lang + '">'));
+          assert.ok(body.includes('<h1>' + md.split("\n")[0].slice(2) + '</h1>'));
+          assert.match(response.headers.get("vary"), /accept/i);
+        }
+      }
+    }
+    const guide = origin + base + "installation";
+    const headers = {accept: "text/markdown;q=0.5, text/html"};
+    const preferred = await fetch(guide + "/", {headers});
+    assert.equal(preferred.url, guide);
+    assert.match(preferred.headers.get("content-type"), /^text\/html/);
+    assert.equal((await fetch(guide, {headers: {accept: "application/json"}})).status, 406);
+    const board = await fetch(origin + base + "notes-and-boards.md");
+    assert.ok((await board.text()).includes("https://ground.taecontrol.com/" + lang + "-board-desktop.webp"));
+    assert.equal((await fetch(origin + base + "missing")).status, 404);
+  });
+
+  for (const width of [320, 390, 1024, 1440]) {
+    test(lang + " " + width + " navigates, searches and changes language at the same section", async (t) => {
+      const page = await browser.newPage({viewport:{width, height:844}, permissions:["clipboard-read","clipboard-write"]});
+      page.setDefaultTimeout(3500);
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      t.after(async () => {await page.close(); assert.deepEqual(errors, [])});
+      await page.goto(origin + (prefix || "/"));
+      await page.locator('.crowd a[href="' + prefix + '/docs"]').click();
+      await page.waitForURL("**" + base + "installation");
+      await page.evaluate(()=>document.fonts.ready);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth), width);
+      assert.equal(await page.getByText(/Ver Markdown|View Markdown/).count(),0);
+      await page.locator(".copy").first().click();
+      assert.match(await page.evaluate(()=>navigator.clipboard.readText()), /git clone --branch v0\.2\.0/);
+      if (width < 600) await page.locator(".mobile-menu").click();
+      await page.locator('.chapter-nav a[href$="/configuration"]').click();
+      await page.waitForURL("**" + base + "configuration");
+      // Send the shortcut once the new document is interactive, after the browser transition.
+      await page.locator(".search-open").click({ trial: true });
+      await page.keyboard.press("Control+k");
+      const field = page.locator('dialog input');
+      await field.fill("zzzzzz");
+      await page.locator("dialog .empty").waitFor();
+      await field.fill("proxy");
+      await field.press("Enter");
+      await page.waitForURL("**/configuration#trusted-proxy");
+      await page.locator('.language[href$="#trusted-proxy"]').click();
+      const translated = (lang === "es" ? "" : "/es") + "/docs/0.2/configuration#trusted-proxy";
+      await page.waitForURL(origin + translated);
+      await page.waitForFunction(() => !document.activeViewTransition);
+      await page.reload();
+      assert.equal(await page.locator("html").getAttribute("lang"),lang === "es" ? "en":"es");
+      assert.ok(page.url().endsWith("#trusted-proxy"));
+      assert.ok(await page.locator("#trusted-proxy").evaluate(el=>el.getBoundingClientRect().top >= document.querySelector(".top").offsetHeight-1));
+    });
+  }
+  test(lang + " provides chapter and section links without JavaScript", async t=>{
+    const page = await browser.newPage({javaScriptEnabled:false,viewport:{width:360,height:740}});
+    t.after(()=>page.close());
+    page.setDefaultTimeout(3500);
+    await page.goto(origin + base + "installation");
+    await page.locator(".local summary").click();
+    await page.locator(".local a").last().click();
+    assert.ok(page.url().includes("#"));
+    await page.locator('.chapter-nav a[href$="/configuration"]').click();
+    assert.ok(page.url().endsWith("/configuration"));
+  });
+}
