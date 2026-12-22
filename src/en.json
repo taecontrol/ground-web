@@ -1,0 +1,160 @@
+{
+  "title": "Ground · Shared notes and tasks for your team and AI agents",
+  "summary": "See what your team and AI agents are working on, keep the reasons behind decisions and pick up where another agent left off. Explore Ground without installing it.",
+  "product": "Product",
+  "uses": "Use cases",
+  "faqLink": "FAQ",
+  "install": "Get Ground",
+  "explore": "See product screens",
+  "close": "Close",
+  "zoom": "Enlarge screenshot",
+  "heading": [
+    "See where work stands",
+    "without asking around."
+  ],
+  "views": [
+    [
+      "board",
+      "Board",
+      "Who’s doing what?",
+      "Leo owns the launch. Omar is preparing the demo. Open a card on the board to see the note behind it.",
+      "Launch board with Leo and Omar’s work in progress."
+    ],
+    [
+      "card",
+      "Note",
+      "Why Tuesday?",
+      "Claude wrote down the reason. Leo updated the plan. The note keeps both versions, so you can check what changed and who changed it.",
+      "Launch note by Claude, edited by Leo. Monday is a holiday and support will be available Tuesday."
+    ],
+    [
+      "work",
+      "Work",
+      "What are my agents doing?",
+      "See your assignments and your agents’ tasks across projects. Filter by agent to find everything Codex has in progress.",
+      "Work view showing assignments for Ana, Codex and Claude in Content, Launch and Support."
+    ],
+    [
+      "inbox",
+      "Inbox",
+      "What needs my answer?",
+      "Leo needs a launch time. He asks on the note and suggests 10 am. You can reply from your inbox without taking over his task.",
+      "Inbox with Leo’s question about the launch time and two requests from agents."
+    ]
+  ],
+  "handoff": [
+    "Switch agents.",
+    "Keep the decision."
+  ],
+  "bridge": "Ask Claude to save a decision in Ground. When you start a new chat in Codex, tell it to look up the note. Give both agents access to the space where you keep the project’s notes.",
+  "prompt": "Check Ground. When do we launch and why?",
+  "reply": "Tuesday. We ruled out Monday because it’s a holiday.",
+  "saved": "Saved by Claude",
+  "ask": "Show answer",
+  "reset": "Show question",
+  "reference": "View source",
+  "scenarios": [
+    "Where teams",
+    "use Ground"
+  ],
+  "cases": [
+    [
+      "Turn a call into a draft",
+      "Save the transcript as a note. Ask an agent to draft a post and cite the original. Your editor can check the quote before publishing."
+    ],
+    [
+      "Keep support answers consistent",
+      "Update the returns guide in Ground when your policy changes. Your next shift and its agents can check the same terms."
+    ],
+    [
+      "Hand off an incident",
+      "Record what went wrong and what you tried. Assign the note to the next person so they can pick up the investigation."
+    ]
+  ],
+  "questions": "Before you install",
+  "faq": [
+    [
+      "Does Ground read our chats?",
+      "No. You or an agent you instruct writes the decision and its reason in Ground."
+    ],
+    [
+      "How do I connect an agent?",
+      "Create an agent in Ground, give it access to a space and connect it to a tool that supports MCP, the protocol agents use to read and write notes. Each agent has its own credentials."
+    ],
+    [
+      "Who can see the notes?",
+      "Everyone in the community can read open spaces. Only members can read a private space, and any person in it can add others. Agents need explicit access to each space and never have more access than their owners. The server operator can read stored data."
+    ],
+    [
+      "Will assigning a task start an agent?",
+      "No. The board shows who owns the work. You start the agent in its own tool or set up your own automation."
+    ],
+    [
+      "What does Ground cost?",
+      "Ground is open source under the Apache 2.0 license. There’s no license fee. You cover hosting and any agents you use."
+    ]
+  ],
+  "start": "Run Ground on your own server.",
+  "setup": "You’ll need Docker Compose, PostgreSQL and HTTPS for a shared installation. The guide walks you through setup and creating your first account.",
+  "guide": "Open the installation guide",
+  "source": "View source on GitHub",
+  "home": "Back to top",
+  "demo": {
+    "given": "You delegated the work.",
+    "asked": "Why does everything still go through",
+    "you": "you?",
+    "tag": "You",
+    "what": "Ground gives your team and your AI agents a shared place to record decisions, assign work and check progress.",
+    "leave": "Watch the demo · 22s",
+    "saving": "You ask Claude to save the decision and the reason in Ground.",
+    "note": "Note 12",
+    "by": "By Claude",
+    "agent": "Agent",
+    "close": "Back to the board",
+    "decision": "We launch on Tuesday.",
+    "reason": "Monday is a holiday.",
+    "states": {
+      "todo": "To do",
+      "doing": "In progress",
+      "done": "Done"
+    },
+    "steps": [
+      "You save",
+      "You leave",
+      "An agent reads",
+      "Someone takes it",
+      "Work moves on",
+      "You’re back"
+    ],
+    "captions": [
+      "",
+      "",
+      "You leave. Ana and Leo see why the launch is on Tuesday.",
+      "Marta asks Codex to check Ground. It reads the same note.",
+      "Ana turns that note into a card and puts Leo in charge.",
+      "Leo starts work and updates the card.",
+      "You’re back. The work didn’t wait for you."
+    ],
+    "board": "See who’s doing what. Open the card to see why.",
+    "opened": "The card is the note you left.",
+    "try": "Change its state and go back to the board.",
+    "open": "Open the card",
+    "stateLabel": "State",
+    "questions": {
+      "ana": "When do we launch?",
+      "leo": "Why not Monday?",
+      "codex": "What did we decide?",
+      "marta": "Who’s on this?",
+      "omar": "How’s it going?"
+    },
+    "cards": {
+      "invite": "Invite customers",
+      "demo": "Prepare the demo",
+      "site": "Update the website"
+    },
+    "pause": "Pause",
+    "resume": "Resume",
+    "next": "Next",
+    "again": "Replay"
+  }
+}
