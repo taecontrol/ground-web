@@ -88,7 +88,7 @@ document.addEventListener("keydown", event => {
 function highlight() {
   const top = $(".top").offsetHeight + 50;
   const active = sections.findLast(s => s.getBoundingClientRect().top <= top) || sections[0];
-  const target = sections.find(s => s.matches(":target"));
+  const target = sections.find(s => "#" + s.id === location.hash);
   const rect = target?.getBoundingClientRect();
   const current = rect && rect.top < innerHeight && rect.bottom > top ? target : active;
   for (const link of document.querySelectorAll(".contents a")) {

@@ -122,6 +122,10 @@ test("language switch keeps a selected section even when the whole page fits", a
   await page.locator('.desktop a[href="#filters"]').click();
   await page.locator(".language").click();
   assert.equal(page.url(), origin + "/es/docs/0.2/search#filters");
+  await page.waitForLoadState();
+  assert.equal(await page.locator('.desktop a[aria-current]').getAttribute("href"), "#filters");
+  await page.locator(".language").click();
+  assert.equal(page.url(), origin + "/docs/0.2/search#filters");
 });
 
 test("large default type leaves the mobile header controls reachable", async t => {
