@@ -25,17 +25,25 @@ If a step fails, check whether Ground stopped. Keep the original volumes and res
 
 ## Test recovery {#restore}
 
-Use an isolated installation at the recorded revision with empty volumes. Start only Postgres with `docker compose up -d postgres`. Before Ground starts and runs migrations, restore the dump with `pg_restore` into the empty Ground database. Restore the contents of `storage` to `/app/storage` with write access for the container user and restore the original key. Keep outbound integrations isolated. For a sign-in test, preserve the same origin in isolation or use [recovery](account.md) on the test copy for its new address. Check notes and attachments before relying on the backup.
+Use an isolated copy at the recorded revision. In the copy’s `.env`, set `COMPOSE_PROJECT_NAME` to an unused name such as `ground-test` so Compose creates separate volumes. If you share a host, use a free port in the copy’s `compose.yaml`, for example `127.0.0.1:8001:8000`, and adjust `APP_URL`. Confirm the project name with `docker compose config | grep '^name:'` before starting any service.
+
+Start only Postgres with `docker compose up -d postgres`. Before Ground starts and runs migrations, restore the dump with `pg_restore` into the empty Ground database. Restore the contents of `storage` to `/app/storage` with write access for the container user and restore the original key. Keep outbound integrations isolated. For a sign-in test, preserve the same origin in isolation or use [recovery](account.md) on the test copy for its new address. Check notes and attachments before relying on the backup.
 
 ## Apply an update {#upgrade}
 
 Read the [0.3.0 release notes](https://github.com/taecontrol/ground/releases/tag/v0.3.0) and compare the Compose file and environment settings. Test the upgrade on an isolated copy first. Then run these commands in the original project directory with your existing `APP_KEY`.
 
 ```sh
-git fetch --tags
-git switch --detach v0.3.0
-docker compose up --build -d
-docker compose ps
+git fetch --tags &&
+git switch --detach v0.3.0 &&
+docker compose config | grep '^[[:space:]]*SEMANTIC_SEARCH_ENABLED:'
+```
+
+An exported shell variable overrides `.env`. If any command fails or the setting is missing, stop and check the configuration. To keep search by meaning off, confirm the output says `"false"`. If it says `"true"`, run `unset SEMANTIC_SEARCH_ENABLED`, set the value to `false` in `.env` and check again. Start Ground in the same terminal once you have confirmed the setting.
+
+```sh
+docker compose up --build -d &&
+docker compose ps &&
 docker compose logs --tail=80 ground
 ```
 
