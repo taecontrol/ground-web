@@ -4,6 +4,7 @@
   --ocean: #2146ed; --deep: #0d1f7c; --ink: #0b1645; --soft: #41507f;
   --wall: #d9e3ff; --light: #eef3ff; --paper: #fff; --rail: #f7f9ff; --rule: #e0e6f4;
   --gutter: clamp(1.25rem,4vw,4rem); --header: 4.65rem; --mono: Spline, monospace;
+  scroll-padding-top: var(--header);
   color: var(--ink); background: var(--paper); font-family: Outfit, sans-serif;
   scrollbar-color: #7185d6 var(--light); caret-color: var(--ocean); text-underline-offset: .22em;
 }
@@ -57,7 +58,7 @@ details[open] > summary .chevron { rotate: 90deg; }
 .chapter-nav a[aria-current="page"] { background: #e6edff; color: var(--ocean); font-weight: 600; }
 .chapter-nav li:first-child { margin-top: .25rem; }
 article { min-width: 0; width: 100%; max-width: 48rem; margin-inline: auto; padding: 2.55rem 0 4rem; }
-article section { margin-top: 2.18rem; scroll-margin-top: calc(var(--header) + 1.2rem); }
+article section { margin-top: 2.18rem; scroll-margin-top: 1.2rem; }
 h2 { font-size: 1.84rem; line-height: 1.08; letter-spacing: -.027em; font-weight: 560; margin-bottom: .72rem; text-wrap: balance; }
 article section :is(p,li) { font-size: 1.04rem; line-height: 1.59; }
 article section p { max-width: 72ch; }
@@ -128,7 +129,7 @@ dialog::backdrop { background: #0b16458a; }
 .empty strong { display: block; font-size: 1.16rem; font-weight: 550; }
 .empty button { border: 0; background: var(--light); color: var(--deep); padding: .47rem .64rem; margin-top: .8rem; border-radius: .45rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-article { overflow-wrap: anywhere; scroll-margin-top: var(--header); }
+article { overflow-wrap: anywhere; }
 article section:first-of-type { margin-top: 0; }
 article section img { display: block; width: 100%; height: auto; margin: 1.25rem 0; border: 1px solid var(--wall); border-radius: .65rem; }
 article section :is(ol,ul) { margin-block: .75rem; padding-inline-start: 1.3rem; }
