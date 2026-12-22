@@ -1,0 +1,37 @@
+<svg id="board" role="img" aria-labelledby="description" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><title id="description">{{description}}</title>
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-2 2 2 -2M0 6 6 0M4 8 8 4" fill="none" stroke="#adcfff" stroke-width="1.1"/></pattern>
+<pattern id="pins" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M2 1h.1m7 4h.1" fill="none" stroke="#adcfff" stroke-width="1.4" stroke-linecap="round"/></pattern>
+<pattern id="paperpins" width="9" height="6" patternUnits="userSpaceOnUse"><path d="M2 2h.1m4 2h.1" stroke="#5278ff" stroke-width=".9" stroke-linecap="round"/></pattern>
+<g id="reg" fill="none" stroke="#adcfff" stroke-width="1"><path d="M-6 0H6M0 -6V6"/></g>
+<g id="flat"><rect x="-191" y="-108" width="382" height="202" rx="6" fill="#234ade" stroke="#adcfff" stroke-width="1.5"/><rect x="-191" y="-108" width="382" height="202" rx="6" fill="url(#pins)" opacity=".32"/><path d="M-168 -37H162" fill="none" stroke="#adcfff" stroke-width="1"/></g>
+</defs>
+<g id="world" transform="matrix(1.16 -.244 .568 .905 672 506)"><g id="stage">
+<g fill="none" stroke="#adcfff" stroke-width="1" stroke-dasharray="5 8" opacity=".6"><path d="M-1250 -265H1260M-1150 245H1260M-670 -395V340M-230 -395V370M230 -395V370M670 -395V400"/></g>
+<g stroke="#adcfff" stroke-width="1.6" stroke-linejoin="round">
+<path d="M-670 -150H670V226H-670Z" fill="#193ac9"/><path d="M-670 203H670V226H-670Z" fill="url(#hatch)"/>
+<path d="M-670 -177H670V203H-670Z" fill="#416aff"/><path d="M-670 -177H670V203H-670Z" fill="url(#pins)" opacity=".50"/>
+<path d="M-231 -177V203M230 -177V203M-670 -116H670" fill="none"/>
+</g>
+<g fill="#071745"><text x="-644" y="-137" class="deck-label">{{pending}}</text><text x="-204" y="-137" class="deck-label">{{doing}}</text><text x="257" y="-137" class="deck-label">{{done}}</text></g>
+<g transform="translate(-440 36)" fill="#e2edff"><use href="#flat"/><text x="-167" y="-71" class="mono micro">#139</text><text x="-168" y="12" class="card-title">{{announce}}</text></g>
+<g transform="translate(440 36)" fill="#e2edff"><use href="#flat"/><text x="-167" y="-71" class="mono micro">#138</text><text x="-168" y="12" class="card-title">{{check}}</text></g>
+<g fill="none" stroke="#adcfff" stroke-width="1.15" stroke-dasharray="4 5"><rect x="-204" y="-86" width="408" height="224" rx="8"/><path d="M-204 -95V-131M204 159v-38"/></g>
+<g opacity=".8"><use href="#reg" x="-670" y="-215"/><use href="#reg" x="-230" y="-215"/><use href="#reg" x="230" y="-215"/><use href="#reg" x="670" y="-215"/><use href="#reg" x="-670" y="268"/><use href="#reg" x="-230" y="268"/><use href="#reg" x="230" y="268"/><use href="#reg" x="670" y="268"/></g>
+</g>
+<g fill="none" stroke="#adcfff" stroke-width="1" stroke-dasharray="4 6" opacity=".82">
+<path d="M-205 -118v54M205 -118v54M205 106v76M-205 106v76"/>
+</g>
+<g stroke-width="1.4" stroke-linejoin="round" stroke="#adcfff"><path d="M-206 -78H205V141L200 148H-200L-206 142Z" fill="#193ac9"/><path d="M-206 137H205V142L200 148H-200L-206 142Z" fill="url(#hatch)"/><path d="M-205 -96H205V123L200 130H-200L-205 124Z" fill="#7aa8ff"/><path d="M-205 119H205V124L200 130H-200L-205 124Z" fill="url(#hatch)"/></g>
+<g id="sheet">
+<path d="M-205 -108 H205 V111 Q205 118 198 118 H-198 Q-205 118 -205 111Z" fill="#7aa8ff" stroke="#10267f" stroke-width="1.4"/>
+<path d="M-205 96 H205V111Q205 118 198 118H-198Q-205 118 -205 111Z" fill="url(#hatch)"/>
+<rect x="-205" y="-119" width="410" height="225" rx="7" fill="#edf2ff" stroke="#10267f" stroke-width="1.6"/>
+<path d="M150 -118h47q7 0 7 7v210q0 6-6 6h-48Z" fill="url(#paperpins)" opacity=".36"/>
+<g fill="#10267f">
+<g class="s s0"><text x="-181" y="-81" class="mono micro">#142</text><text x="177" y="-81" class="micro" text-anchor="end">{{launch}}</text><path d="M-181 -64H181" stroke="#99affc"/><text x="-181" y="-14" class="card-title">{{card}}</text><text x="-181" y="69" font-size="21" font-weight="520">Ana</text><text x="177" y="69" text-anchor="end" font-size="20">{{doing}}</text></g>
+<g class="s s1"><text x="-181" y="-86" class="mono micro">#142</text><text x="181" y="-86" class="micro" text-anchor="end">{{launch}}</text><text x="-181" y="-48" font-size="23" font-weight="550">{{card}}</text><path d="M-181 -32H181" stroke="#99affc"/><text x="-181" y="27" class="date">{{friday}}</text><text x="-181" y="77" font-size="17">{{lia}}</text></g>
+<g class="s s2"><text x="-181" y="-86" class="mono micro">#142</text><text x="181" y="-86" class="micro" text-anchor="end">{{launch}}</text><text x="-181" y="-48" font-size="23" font-weight="550">{{card}}</text><path d="M-181 -32H181" stroke="#99affc"/><text x="-181" y="27" class="date">{{thursday}}</text><text x="177" y="23" text-anchor="end" font-size="23" fill="#47556d" text-decoration="line-through">{{past}}</text><text x="-181" y="77" font-size="20">{{why}}</text></g>
+<g class="s s3"><text x="-181" y="-85" font-size="17" font-weight="530">{{sol}}</text><path d="M-181 -65H181" stroke="#99affc"/><text x="-181" y="0" class="date">{{thursday}}</text><text x="-181" y="64" class="mono micro">#142</text><text x="-120" y="64" font-size="17">{{card}}</text></g>
+<g class="s s4"><text x="-181" y="-81" class="mono micro">#142</text><text x="177" y="-81" class="micro" text-anchor="end">{{launch}}</text><path d="M-181 -64H181" stroke="#99affc"/><text x="-181" y="-21" class="card-title">{{card}}</text><text x="-181" y="12" font-size="22">{{why}}</text><text x="-181" y="70" font-size="22" font-weight="580">Ana</text><text x="177" y="70" text-anchor="end" font-size="21">{{doing}}</text></g>
+</g></g></g></svg>

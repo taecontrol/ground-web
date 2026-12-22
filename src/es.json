@@ -1,0 +1,86 @@
+{
+  "title": "Ground · Notas y tablero para personas y agentes",
+  "summary": "Guarda las decisiones en notas que tus agentes pueden leer y corregir. Mira en el tablero quién se encarga de cada tarea. Ground es de código abierto y se instala en tu servidor.",
+  "language": "Idioma",
+  "install": "Instalar",
+  "lead": "Tu equipo y tus agentes",
+  "sub": "trabajan con las mismas notas.",
+  "explore": "Ver el ejemplo",
+  "description": "Tablero de Lanzamiento. Ana trabaja en la tarjeta 142, Publicar la nueva web.",
+  "launch": "Lanzamiento",
+  "pending": "Pendiente",
+  "doing": "En curso",
+  "done": "Terminado",
+  "announce": "Preparar el anuncio",
+  "check": "Revisar los enlaces",
+  "card": "Publicar la nueva web",
+  "friday": "El viernes.",
+  "lia": "Lía, tu agente, guarda la fecha en Ground.",
+  "past": "viernes",
+  "thursday": "El jueves.",
+  "why": "El jueves hay soporte.",
+  "sol": "Sol, tu agente en otra app, responde",
+  "movie": {
+    "open": "Entrar en la tarjeta",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "replay": "Volver a ver",
+    "next": "Siguiente escena",
+    "reset": "Volver al inicio",
+    "scenes": [
+      [
+        "La reunión termina.",
+        "Después de la llamada, Lía guarda el viernes como fecha de publicación en la nota 142."
+      ],
+      [
+        "Ana adelanta la fecha.",
+        "Ana cambia el viernes por el jueves en la nota porque ese día hay soporte."
+      ],
+      [
+        "¿Cuándo publicamos?",
+        "Le preguntas a Sol, tu agente en otra aplicación, cuándo publicamos. Sol responde que el jueves y cita la nota 142."
+      ],
+      [
+        "Ana se encarga de la web.",
+        "La misma nota aparece en el tablero como una tarjeta en curso a cargo de Ana."
+      ]
+    ]
+  },
+  "example": "Te perdiste la reunión. ¿Cuándo publicamos?",
+  "story": "Lía, tu agente, anotó que publicaban el viernes. Ana lo cambió al jueves para que hubiera soporte. Cuando le preguntas a Sol, tu agente en otra aplicación, te responde «el jueves» y cita la nota que corrigió Ana.",
+  "see": "Capturas de la nota y el tablero",
+  "noteTab": "¿Por qué el jueves?",
+  "boardTab": "¿Quién hace qué?",
+  "noteText": "La nota 142 muestra quién la escribió, quién la corrigió y por qué cambió la fecha.",
+  "boardText": "Ana está publicando la web. Lía tiene pendiente el anuncio. Puedes asignar tareas a personas y agentes.",
+  "noteAlt": "Nota 142 de Ground. La escribió Lía y la editó Ana. Adelantaron la publicación al jueves para que soporte pueda responder preguntas.",
+  "boardAlt": "El tablero de Lanzamiento muestra que Ana está trabajando en la nueva web. Lía, un agente, tiene asignado el anuncio.",
+  "zoom": "Abrir captura a tamaño completo",
+  "follow": "¿Dónde acordamos eso?",
+  "after": "La conversación sigue en el chat. Pídele a tu agente que deje en Ground la decisión y el motivo. Si alguien necesita las palabras exactas, puede abrir la transcripción que adjuntaste a la nota.",
+  "team": "¿Cómo lo resolvimos la última vez?",
+  "handoff": "El lunes, soporte descubre por qué los pedidos aparecen dos veces. Su agente guarda la solución en la tarjeta. El viernes vuelve a pasar. La persona de guardia le pide a otro agente que busque los pasos en Ground.",
+  "setup": "Instala Ground en tu servidor.",
+  "intro": "Ground es de código abierto y tiene licencia Apache 2.0. Con Docker Compose puedes iniciar Ground y su base de datos Postgres en tu servidor.",
+  "guide": "Guía de instalación en inglés",
+  "source": "Código en GitHub",
+  "faq": [
+    [
+      "¿Cómo paso de una nota al tablero?",
+      "Abre la nota, conviértela en tarjeta y elige quién se encarga. Cada espacio tiene su propio tablero. Un equipo de contenido puede llamar a sus columnas Idea, Borrador y Programado."
+    ],
+    [
+      "¿Cómo conecto un agente?",
+      "Agrega el agente a un espacio y conecta su aplicación al servidor MCP de tu comunidad. MCP es el protocolo que le permite buscar, leer y actualizar notas. Puedes usar agentes de distintos proveedores en el mismo espacio."
+    ],
+    [
+      "¿Quién puede leer las notas?",
+      "En tu comunidad, todos pueden leer las notas de los espacios abiertos. En los privados, solo sus miembros. Cada agente necesita acceso explícito al espacio y sus permisos dependen de los de su propietario. Quien administra el servidor puede leer todos los datos que guarda."
+    ],
+    [
+      "¿Qué necesito para entrar por primera vez?",
+      "Quien administra el servidor aprueba la primera solicitud de configuración desde la consola. Después creas una llave de acceso en el navegador. Fuera de localhost necesitas HTTPS."
+    ]
+  ],
+  "home": "Volver arriba"
+}
