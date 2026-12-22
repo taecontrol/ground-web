@@ -183,3 +183,36 @@ test("search shows why sections match and keeps the field reachable through a lo
   assert.ok(await input.evaluate(el => el.matches(":focus")));
   assert.equal(await links.count(), 19);
 });
+
+test("clear and close leave room to edit the query at double text size", async t => {
+  const page = await browser.newPage({viewport: {width: 320, height: 640}, reducedMotion: "reduce"});
+  t.after(() => page.close());
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.setFontSizes", {fontSizes: {standard: 32}});
+  for (const path of ["/docs", "/es/docs"]) {
+    await page.goto(origin + path);
+    await page.keyboard.press("Control+k");
+    const input = page.locator("dialog input");
+    await input.fill("requ");
+    assert.ok(await input.evaluate(el => el.clientWidth >= el.scrollWidth));
+    await page.locator(".search-clear").click();
+    await page.locator(".dialog-close").click();
+  }
+});
+
+test("Enter opens the highlighted search result after using arrows or the pointer", async t => {
+  const page = await browser.newPage({reducedMotion: "reduce"});
+  t.after(() => page.close());
+  page.setDefaultTimeout(3500);
+  await page.goto(origin + "/docs");
+  await page.keyboard.press("Control+k");
+  const input = page.locator("dialog input");
+  await input.fill("requ");
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowDown");
+  const links = page.locator("#results a");
+  assert.ok(await links.first().evaluate(el => el.getBoundingClientRect().top >= el.parentElement.getBoundingClientRect().top));
+  await links.nth(1).hover();
+  await input.press("Enter");
+  await page.waitForURL("**/inbox#respond");
+});

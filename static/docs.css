@@ -106,8 +106,8 @@ dialog::backdrop { background: #0b16458a; }
 #results span { grid-column: 1 / -1; font-size: .94rem; color: var(--soft); }
 #results mark { font-weight: 700; color: var(--deep); background: transparent; }
 #results a:focus-visible { outline: 2px solid var(--ocean); outline-offset: -2px; }
-#results a:hover, #results a:focus-visible,
-dialog:has(input:focus) #results:not(:has(a:hover)) a:first-child { background: var(--light); color: var(--deep); }
+#results a:hover { color: var(--ocean); }
+#results a:focus-visible, dialog:has(input:focus) #results .suggested { background: var(--light); color: var(--deep); }
 .empty { padding: 1.5rem; }
 @media (forced-colors: active) {
   .search-head:has(input:focus) { border-color: Highlight; }
@@ -119,6 +119,11 @@ dialog:has(input:focus) #results:not(:has(a:hover)) a:first-child { background: 
   #results a { display: flex; flex-direction: column; gap: .15rem; padding: .68rem .75rem; }
   #results small { max-width: none; text-align: left; }
   #results span { margin-top: .15rem; }
+}
+@media (max-width: 18rem) {
+  .search-head { padding-inline: .45rem .2rem; gap: .125rem; }
+  .search-head > svg { display: none; }
+  .search-head button { min-width: 44px; padding-inline: .18rem; }
 }
 .empty strong { display: block; font-size: 1.16rem; font-weight: 550; }
 .empty button { border: 0; background: var(--light); color: var(--deep); padding: .47rem .64rem; margin-top: .8rem; border-radius: .45rem; }

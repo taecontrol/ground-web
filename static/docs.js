@@ -78,8 +78,24 @@ function filter() {
   }
   $(".empty").hidden = results.childElementCount > 0;
   results.hidden = !$(".empty").hidden;
-  results.scrollTop = 0;
+  suggestFirst();
 }
+
+function suggestFirst() {
+  results.scrollTop = 0;
+  suggest(results.firstElementChild);
+}
+
+function suggest(link) {
+  results.querySelector(".suggested")?.classList.remove("suggested");
+  link?.classList.add("suggested");
+}
+
+results.onpointermove = event => {
+  if (event.pointerType !== "mouse") return;
+  const link = event.target.closest("a");
+  if (link) suggest(link);
+};
 
 function openSearch() {
   input.value = "";
@@ -94,6 +110,7 @@ $(".dialog-close").onclick = () => dialog.close();
 clear.onclick = openSearch;
 $(".empty button").onclick = openSearch;
 input.oninput = filter;
+input.onfocus = suggestFirst;
 dialog.onclick = event => {
   if (event.target.closest("a")) toggleMenu(false);
   if (event.target === dialog || event.target.closest("a")) dialog.close();
@@ -110,7 +127,7 @@ document.addEventListener("keydown", event => {
   if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const item = event.target.closest("#results a");
   if (event.target !== input && !item) return;
-  if (event.key === "Enter" && !item) results.firstElementChild?.click();
+  if (event.key === "Enter" && !item) results.querySelector(".suggested")?.click();
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
     const down = event.key === "ArrowDown";
