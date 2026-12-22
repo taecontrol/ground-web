@@ -12,13 +12,13 @@ const groups = [
 const ui = {
   en: {
     docs: "Documentation", skip: "Skip to article", menu: "Guides", contents: "On this page",
-    search: "Search documentation", close: "Close search", empty: "No results", again: "Try another search",
+    search: "Search documentation", clear: "Clear", close: "Close search", empty: "No results", again: "Try another search",
     copy: "Copy", copied: "Copied", failed: "Select and copy the command", next: "Next",
     language: "Español", other: "es",
   },
   es: {
     docs: "Documentación", skip: "Ir al artículo", menu: "Guías", contents: "En esta página",
-    search: "Buscar documentación", close: "Cerrar búsqueda", empty: "Sin resultados", again: "Probar otra búsqueda",
+    search: "Buscar documentación", clear: "Borrar", close: "Cerrar búsqueda", empty: "Sin resultados", again: "Probar otra búsqueda",
     copy: "Copiar", copied: "Copiado", failed: "Selecciona y copia el comando", next: "Siguiente",
     language: "English", other: "en",
   },
@@ -28,6 +28,16 @@ const icon = name => `<svg class="icon ${name}" aria-hidden="true"><use href="#$
 const home = lang => lang === "es" ? "/es" : "";
 const base = (lang, edition) => `${home(lang)}/docs/${edition}/`;
 const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+
+// Search the text people read, without Markdown syntax or link destinations.
+function searchText(body) {
+  const fragments = [];
+  marked.walkTokens(marked.lexer(body), token => {
+    if (["paragraph", "list_item", "code", "space"].includes(token.type)) fragments.push(" ");
+    if (!token.tokens && ["text", "codespan", "code", "escape"].includes(token.type)) fragments.push(token.text);
+  });
+  return fragments.join("").replace(/\s+/g, " ").trim();
+}
 
 // Keep section identifiers stable across translations, even when a heading changes.
 function readGuide(lang, slug, origin, edition) {
@@ -40,7 +50,7 @@ function readGuide(lang, slug, origin, edition) {
     const match = part.match(/^(.+) \{#([a-z0-9-]+)\}\n\n([\s\S]+)$/);
     if (!match) throw new Error(`${file}: missing section ID or body in ${part.slice(0,50)}`);
     const [, name, id, body] = match;
-    return {name, id, body: body.trim()};
+    return {name, id, body: body.trim(), text: searchText(body)};
   });
   if (!heading.startsWith("# ") || extra.length || !intro || !sections.length || new Set(sections.map(s => s.id)).size !== sections.length)
     throw new Error(`Invalid article or duplicate sections in ${file}`);
@@ -73,7 +83,7 @@ function page(lang, guides, guide, origin, edition) {
   const next = guides.get(order[order.indexOf(slug) + 1]);
   const search = [...guides.values()].flatMap(g => [
     [g.slug, g.title, "", g.intro],
-    ...g.sections.map(s => [g.slug + "#" + s.id, s.name, g.title, s.body]),
+    ...g.sections.map(s => [g.slug + "#" + s.id, s.name, g.title, s.text]),
   ]);
   return `<!doctype html>
 <html lang="${lang}">
@@ -130,7 +140,8 @@ ${icons}
 <dialog aria-label="${c.search}">
   <div class="search-head">
     ${icon("search-icon")}
-    <input type="search" aria-label="${c.search}" placeholder="${c.search}" autofocus>
+    <input type="text" role="searchbox" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-controls="results" aria-label="${c.search}" placeholder="${c.search}" autofocus>
+    <button class="search-clear" hidden>${c.clear}</button>
     <button class="dialog-close" aria-label="${c.close}">${icon("close")}</button>
   </div>
   <div id="results"></div>

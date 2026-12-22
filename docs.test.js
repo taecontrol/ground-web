@@ -158,3 +158,28 @@ test("canceling search returns keyboard focus to the mobile chapter list", async
   await page.locator("dialog").waitFor({state: "hidden"});
   assert.ok(await link.evaluate(el => el.matches(":focus")));
 });
+
+test("search shows why sections match and keeps the field reachable through a long list", async t => {
+  const page = await browser.newPage({viewport: {width: 390, height: 640}, reducedMotion: "reduce"});
+  t.after(() => page.close());
+  page.setDefaultTimeout(3500);
+  await page.goto(origin + "/docs");
+  await page.locator(".search-open").click();
+  const input = page.locator("dialog input");
+  await input.fill("requ");
+  const links = page.locator("#results a");
+  assert.match(await links.first().innerText(), /Requirements/);
+  for (const text of await links.allTextContents()) assert.match(text, /requ/i);
+  const top = (await input.boundingBox()).y;
+  await input.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  assert.ok(await links.nth(1).evaluate(el => el.matches(":focus")));
+  await page.keyboard.press("ArrowUp");
+  assert.ok(await links.first().evaluate(el => el.matches(":focus")));
+  await links.last().scrollIntoViewIfNeeded();
+  assert.equal((await input.boundingBox()).y, top);
+  await page.getByRole("button", {name: "Clear", exact: true}).click();
+  assert.equal(await input.inputValue(), "");
+  assert.ok(await input.evaluate(el => el.matches(":focus")));
+  assert.equal(await links.count(), 19);
+});
