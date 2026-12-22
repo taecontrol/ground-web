@@ -17,6 +17,43 @@ after(async () => {
 
 for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
   const base = prefix + "/docs/0.2/";
+  test(lang + " separates the development preview from the published beta", async t => {
+    const preview = prefix + "/docs/0.3/";
+    const label = lang === "es" ? "Vista previa" : "Preview";
+    const index = await (await fetch(origin + prefix + "/llms.txt")).text();
+    assert.ok(!index.includes(preview));
+    const entry = await fetch(origin + preview);
+    assert.equal(entry.url, origin + preview + "installation");
+    assert.match(await entry.text(), /git clone --branch main /);
+    const names = readdirSync("dist" + base).filter(file => file.endsWith(".md"));
+    for (const file of names) {
+      const url = origin + preview + file.slice(0, -3);
+      for (const accept of ["text/html", "text/markdown"]) {
+        const response = await fetch(url, {headers: {accept}});
+        assert.equal(response.status, 200, url);
+        assert.ok(response.headers.get("content-type").startsWith(accept));
+        const body = await response.text();
+        assert.ok(body.includes("Ground 0.3 · " + label), url);
+        assert.ok(body.includes(lang === "es" ? "Rama main" : "Branch main"), url);
+        assert.doesNotMatch(body, /v0\.3\.0|Ground null/);
+        if (accept === "text/markdown") {
+          assert.equal(body, readFileSync("dist" + preview + file, "utf8"));
+          assert.doesNotMatch(body, /<nav|<button|\{#/);
+        }
+      }
+    }
+    const page = await browser.newPage({viewport:{width:390, height:844}});
+    t.after(() => page.close());
+    await page.goto(origin + base + "search");
+    for (const target of [preview, base]) {
+      await page.locator(".mobile-menu").click();
+      await page.locator(".editions summary").click();
+      await page.locator(`.editions a[href="${target}search"]`).click();
+      await page.waitForURL(origin + target + "search");
+      assert.equal(await page.locator("#meaning").count(), target === preview ? 1 : 0);
+      assert.equal(await page.locator(".preview").count(), target === preview ? 1 : 0);
+    }
+  });
   test(lang + " keeps one article URL for HTML, raw Markdown and clients without a preference", async () => {
     const entry = await fetch(origin + prefix + "/docs", {redirect: "manual"});
     assert.equal(entry.status, 302);
