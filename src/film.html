@@ -1,14 +1,81 @@
-<header><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
-  <path d="M1 9a1.5 1.5 0 0 1 2.17-1.34L9 10.58V29l-5.79-2.89A4 4 0 0 1 1 22.53Z"/>
-  <path d="M13 10a6 6 0 0 1 2.67-5L19.5 2.45A1.6 1.6 0 0 1 22 3.78V18a7 7 0 0 1-2.8 5.6L13 28.25Z"/>
-  <path d="M26 10.5 29 9a1.38 1.38 0 0 1 2 1.24V22a4 4 0 0 1-3 3.88l-6 1.5A12 12 0 0 0 26 18Z"/>
+<svg class="symbols" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M1 9a1.5 1.5 0 0 1 2.17-1.34L9 10.58V29l-5.79-2.89A4 4 0 0 1 1 22.53Z"/><path d="M13 10a6 6 0 0 1 2.67-5L19.5 2.45A1.6 1.6 0 0 1 22 3.78V18a7 7 0 0 1-2.8 5.6L13 28.25Z"/><path d="M26 10.5 29 9a1.38 1.38 0 0 1 2 1.24V22a4 4 0 0 1-3 3.88l-6 1.5A12 12 0 0 0 26 18Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 5a1.45 1.45 0 0 1 2.2-1.23l12 7a1.43 1.43 0 0 1 0 2.46l-12 7A1.45 1.45 0 0 1 6 19Z"/></symbol>
+  <symbol id="out" viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="todo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="doing" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5a5 5 0 0 1 0 10Z" fill="currentColor"/></symbol>
+  <symbol id="done" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="m6.5 10.2 2.4 2.4 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pause" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="next" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="again" viewBox="0 0 20 20"><path d="M4.5 8.500A6 6 0 1 1 4 11.500M4 4.500v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="back" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<span>Ground</span></div>
-<div class="languages" role="group" aria-label="{{language}}">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-<a lang="en" href="/" hreflang="en" {{currentEn}}>English</a>
-<a lang="es" href="/es" hreflang="es" {{currentEs}}>Español</a>
-</div><a href="#install">{{install}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v13m-6-6 6 6 6-6"/></svg></a></header>
-<div class="script"><div class="caption"><h1 class="headline" id="headline"><span>{{lead}} </span><span class="sub">{{sub}}</span></h1><p id="line">{{introLine}}</p></div>{{captions}}</div>
-<div class="visual">{{board}}</div>
-<div class="player"><div class="controls"><button type="button" id="play" hidden><svg viewBox="0 0 18 18" width="17" height="17" fill="currentColor" aria-hidden="true"><path id="glyph" d="M4 2 15 9 4 16Z"/></svg><span id="label">{{open}}</span></button><div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="timer" aria-hidden="true"><span id="time">0:00</span> / 0:20</span><a class="legend" href="#example"><span class="action">{{explore}}</span><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v13m-6-6 6 6 6-6"/></svg></a></div></div><div class="sr" id="status" role="status"></div>
+
+<section class="stage" aria-label="Ground" data-step="0">
+  <section class="room" inert>
+    <div class="wall" aria-hidden="true">
+      <svg class="sun" viewBox="0 0 32 32"><use href="#mark"/></svg>
+      <span class="trace" data-word></span>
+    </div>
+    <header class="top"></header>
+    <div class="caption" aria-live="polite">
+      <h2 data-caption></h2>
+      <p data-subline></p>
+    </div>
+    <div class="board" data-board></div>
+  </section>
+
+  <section class="crowd">
+    <header class="top">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Ground</a>
+      <nav>
+        <a class="wide-link" href="#product">{{product}}</a>
+        <a class="wide-link" href="#uses">{{uses}}</a>
+        <a class="wide-link" href="#faq">{{faqLink}}</a>
+        {{language}}
+        <a class="install" href="#install">{{install}}</a>
+      </nav>
+    </header>
+    <h1><span class="given">{{demo.given}}</span> <span class="asked">{{demo.asked}}</span> <span class="unseen">{{demo.you}}</span></h1>
+    <p class="caption saving" aria-live="polite">{{demo.saving}}</p>
+    <div class="offer">
+      <p>{{demo.what}}</p>
+      <button class="leave" type="button" data-leave><span>{{demo.leave}}</span><svg aria-hidden="true"><use href="#play"/></svg></button>
+    </div>
+  </section>
+
+  <div class="you" aria-hidden="true" data-you>{{demo.you}}</div>
+
+  <div class="desk">
+    <article class="sheet" aria-hidden="true" inert>
+      <header>
+        <span class="id"><svg aria-hidden="true"><use href="#mark"/></svg><span>{{demo.note}}</span></span>
+        <span class="by"><span>{{demo.by}}</span> <b class="badge">{{demo.agent}}</b></span>
+        <button class="close" type="button" data-close><svg aria-hidden="true"><use href="#back"/></svg><span>{{demo.close}}</span></button>
+      </header>
+      <div class="row what" data-row="ana"><i class="socket"></i><h2><span>{{demo.decision}}</span></h2></div>
+      <div class="row why" data-row="leo"><i class="socket"></i><p><span>{{demo.reason}}</span></p></div>
+      <div class="flap">
+        <div class="row who" data-row="marta"><i class="socket"></i><p><span class="face">L</span><span>Leo</span></p></div>
+        <div class="row state" data-row="omar"><i class="socket"></i><p class="now"><svg aria-hidden="true"><use data-state-icon href="#todo"/></svg><span data-state-name></span></p>
+          <div class="pick" role="group" data-pick></div></div>
+      </div>
+      <i class="socket reader"></i>
+      <span class="gaze" aria-hidden="true"></span>
+    </article>
+  </div>
+
+  <ul class="slips" data-slips></ul>
+
+  <div class="tag" aria-hidden="true" data-tag></div>
+
+  <footer class="tour">
+    <ol data-steps></ol>
+    <button class="main" type="button" data-main><svg aria-hidden="true"><use href="#pause"/></svg><span></span></button>
+  </footer>
+  <a class="explore" href="#product">{{explore}}<svg aria-hidden="true"><use href="#next"/></svg></a>
+</section>
+
+<noscript>
+  <style>.desk,.slips,.tag,.tour,.leave{display:none!important}.explore{display:flex!important}</style>
+</noscript>

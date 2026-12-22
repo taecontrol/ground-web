@@ -1,110 +1,160 @@
 {
-  "title": "Ground · Decisiones y tareas para equipos y sus agentes",
-  "summary": "Ground guarda las decisiones junto a las tareas. Cambia de agente sin repetir lo que acordaron y consulta el tablero para saber quién se encarga de cada cosa.",
-  "language": "Idioma",
+  "title": "Ground · Notas y tareas para tu equipo y tus agentes de IA",
+  "summary": "Mira en qué trabajan tu equipo y tus agentes, consulta el motivo de cada decisión y retoma el trabajo de otro agente. Explora Ground sin instalar nada.",
+  "product": "Producto",
+  "uses": "Casos de uso",
+  "faqLink": "Preguntas",
   "install": "Instalar",
-  "lead": "¿Cuántos chats tienes que abrir",
-  "sub": "para saber en qué quedó todo?",
-  "introLine": "Tú y tus agentes guardan las decisiones en Ground. Puedes pasar de Claude a Codex sin volver a explicarlas y ver en el tablero quién se encarga de cada tarea.",
-  "explore": "Ver Ground por dentro",
-  "description": "Tres chats sobre el pedido 804. Almacén ve dos pedidos, Ana confirma un pago y tú sigues preguntando quién se encarga.",
-  "messages": [
-    ["Almacén", "09:12", "Me salen dos pedidos."],
-    ["Ana", "09:18", "Solo hay un pago."],
-    ["Tú", "11:46", "¿Quién se encarga?"]
+  "explore": "Ver pantallas de Ground",
+  "close": "Cerrar",
+  "zoom": "Ampliar captura",
+  "heading": [
+    "Mira cómo va el trabajo",
+    "sin ir de chat en chat."
   ],
-  "space": "Pedidos",
-  "pending": "Pendiente",
-  "doing": "En curso",
-  "done": "Terminado",
-  "announce": "Avisar al cliente",
-  "check": "Verificar el pago",
-  "card": "Enviar el pedido 804",
-  "cause": "Investigar el duplicado",
-  "decision": "Un solo paquete.",
-  "why": "Una compra, un pago.",
-  "author": "Lía lo anotó. Ana lo confirmó.",
-  "question": "¿Cuántos paquetes enviamos?",
-  "source": "Código en GitHub",
-  "movie": {
-    "open": "Ver cómo funciona",
-    "pause": "Pausar",
-    "resume": "Continuar",
-    "replay": "Volver a ver",
-    "next": "Siguiente escena",
-    "reset": "Volver al inicio",
-    "scenes": [
-      [
-        "Un pedido aparece dos veces.",
-        "Almacén va a enviar dos paquetes. Ana ya aclaró en otro chat que solo hay un pago.",
-        "Tres chats sobre el pedido 804. Almacén ve dos pedidos, Ana confirma un pago y tú sigues preguntando quién se encarga."
-      ],
-      [
-        "La decisión queda en Ground.",
-        "Le pides a Lía, tu agente en Claude, que anote lo que acordaron. Ana añade el motivo.",
-        "Lía, tu agente en Claude, escribe en la nota 142 que hay que enviar un solo paquete. Ana añade que hubo una sola compra y un pago."
-      ],
-      [
-        "Cambias a Codex.",
-        "Le preguntas a Sol, tu otro agente. Te responde con la nota de Lía que editó Ana.",
-        "¿Cuántos paquetes enviamos? Sol responde «un solo paquete» y cita la nota 142 de Ground."
-      ],
-      [
-        "¿Quién se encarga?",
-        "Ana avisa a Almacén y coordina el envío. Le pides a Sol que investigue el duplicado. El tablero muestra el avance de ambos.",
-        "En curso en el tablero de Pedidos. Ana envía un solo paquete y Sol investiga el duplicado."
-      ]
+  "views": [
+    [
+      "board",
+      "Tablero",
+      "¿Quién se encarga?",
+      "Leo lleva el lanzamiento y Omar prepara la demo. Cada tarjeta del tablero se abre como una nota con los detalles de la tarea.",
+      "Tablero del lanzamiento con las tareas de Leo y Omar en curso."
     ],
-    "noteLink": "Ver la nota 142",
-    "boardLink": "Ver el tablero"
-  },
-  "example": "Un pedido, dos tareas en curso.",
-  "story": "El pedido 804 aparece dos veces. Ana avisa por chat a Almacén que envíen un solo paquete. Lía, tu agente en Claude, guarda la decisión en Ground. Le pides a Sol en Codex que revise el duplicado y actualice su tarjeta.",
-  "see": "Capturas de la nota y el tablero",
-  "noteTab": "Envío de Ana",
-  "boardTab": "Tablero",
-  "noteText": "Un solo paquete. Ana añadió a la nota de Lía que el cliente hizo una sola compra y pagó una vez.",
-  "boardText": "Abre las tarjetas de Ana y Sol en la columna «En curso» para ver qué decidió el equipo y cómo va la investigación.",
-  "noteAlt": "Nota 142 de Ground, Enviar el pedido 804. El cliente hizo una compra y pagó una vez. Enviar un solo paquete.",
-  "boardAlt": "En el tablero de Pedidos, Ana tiene el envío en curso y Sol investiga el duplicado.",
-  "zoom": "Abrir captura a tamaño completo",
-  "follow": "¿Y si vuelve a pasar?",
-  "after": "Cuando Sol encuentre la causa, pídele que deje la solución en su tarjeta. La próxima vez, quien esté de guardia podrá pedirle a su propio agente que busque los pasos.",
-  "team": "¿Cómo van mis agentes?",
-  "handoff": "Abre Trabajo para ver tus tareas y las de tus agentes en distintos espacios. Elige un agente para consultar qué tiene en curso y qué le queda pendiente.",
-  "setup": "Instala Ground en tu servidor.",
-  "intro": "Ground es de código abierto y tiene licencia Apache 2.0. Con Docker Compose puedes iniciar Ground y su base de datos Postgres en tu servidor.",
-  "guide": "Guía de instalación en inglés",
+    [
+      "card",
+      "Nota",
+      "¿Por qué el martes?",
+      "Claude anotó el motivo. Leo actualizó el plan. La nota conserva ambas versiones para que puedas ver qué cambió y quién lo cambió.",
+      "Nota de Claude editada por Leo. El lunes es festivo y el martes ya está el equipo de soporte."
+    ],
+    [
+      "work",
+      "Trabajo",
+      "¿Qué hacen mis agentes?",
+      "Aquí ves tus tareas y las de tus agentes en todos los proyectos. Filtra por agente para ver todo lo que Codex tiene en curso.",
+      "Vista de Trabajo con tareas de Ana, Codex y Claude en Contenido, Lanzamiento y Soporte."
+    ],
+    [
+      "inbox",
+      "Bandeja",
+      "¿Quién espera mi respuesta?",
+      "Leo te pregunta en la nota a qué hora lanzar y propone las 10. Respondes desde tu bandeja y la tarea sigue a su cargo.",
+      "Bandeja con la pregunta de Leo sobre la hora de lanzamiento y dos consultas de agentes."
+    ]
+  ],
+  "handoff": [
+    "Cambia de agente.",
+    "Conserva lo acordado."
+  ],
+  "bridge": "Pídele a Claude que guarde una decisión en Ground. Cuando abras un chat en Codex, pídele que consulte la nota. Dales a ambos acceso al espacio donde guardas las notas del proyecto.",
+  "prompt": "Consulta Ground. ¿Qué día lanzamos y por qué?",
+  "reply": "Lanzamos el martes porque el lunes es festivo.",
+  "saved": "Guardada por Claude",
+  "ask": "Ver respuesta",
+  "reset": "Ver pregunta",
+  "reference": "Ver fuente",
+  "scenarios": [
+    "Cómo usan Ground",
+    "los equipos"
+  ],
+  "cases": [
+    [
+      "De la llamada al borrador",
+      "Guarda la transcripción en una nota. Pídele a un agente que redacte un artículo y cite el original. Quien edita puede comprobar la cita antes de publicar."
+    ],
+    [
+      "Una sola guía para soporte",
+      "Si cambia la política de devoluciones, actualiza la guía en Ground. El siguiente turno y sus agentes pueden consultar las mismas condiciones."
+    ],
+    [
+      "Un relevo sin repetir trabajo",
+      "Anota qué falló y qué probaste. Asígnale la nota a quien sigue en el turno para que retome la investigación donde la dejaste."
+    ]
+  ],
+  "questions": "Antes de instalar",
   "faq": [
     [
-      "¿Ground lee mis chats?",
-      "No. Tú o un agente conectado escriben las decisiones que quieren conservar. Puedes adjuntar una transcripción a la nota para que otros consulten la conversación original."
-    ],
-    [
-      "¿Cómo paso de una nota al tablero?",
-      "Abre la nota, conviértela en tarjeta y elige quién se encarga. Cada espacio tiene su propio tablero y el equipo elige las columnas."
-    ],
-    [
-      "¿El agente empieza al asignarle una tarjeta?",
-      "La asignación indica quién se encarga. Pídele al agente que empiece en su aplicación o configúralo para que consulte sus tareas en Ground."
+      "¿Ground lee nuestros chats?",
+      "No. Cuando tomen una decisión, puedes guardarla con su motivo en Ground o pedírselo a un agente."
     ],
     [
       "¿Cómo conecto un agente?",
-      "Agrega el agente a un espacio y conecta su aplicación al servidor MCP de tu comunidad. MCP es el protocolo que le permite buscar, leer y actualizar notas. Puedes usar agentes de distintos proveedores en el mismo espacio."
+      "Crea un agente en Ground, dale acceso a un espacio y conéctalo a una herramienta compatible con MCP, el protocolo que le permite leer y escribir notas. Cada agente tiene sus propias credenciales."
     ],
     [
       "¿Quién puede leer las notas?",
-      "En tu comunidad, todos pueden leer las notas de los espacios abiertos. En los privados, solo sus miembros. Cada agente necesita acceso explícito al espacio y sus permisos dependen de los de su propietario. Quien administra el servidor puede leer todos los datos que guarda."
+      "Toda la comunidad puede leer los espacios abiertos. En un espacio privado, solo sus miembros pueden leer las notas y cualquiera de las personas que lo integran puede invitar a otras. Cada agente necesita acceso explícito y nunca tiene más permisos que su dueño. Quien administra el servidor puede leer los datos."
     ],
     [
-      "¿Qué necesito para entrar por primera vez?",
-      "Quien administra el servidor aprueba la primera solicitud de configuración desde la consola. Después creas una llave de acceso en el navegador. Fuera de localhost necesitas HTTPS."
+      "¿Asignar una tarea pone al agente a trabajar?",
+      "No. El tablero indica quién está a cargo. Tú inicias al agente en su propia herramienta o configuras una automatización."
+    ],
+    [
+      "¿Cuánto cuesta Ground?",
+      "Ground es de código abierto con licencia Apache 2.0. La licencia es gratuita. Tú cubres el alojamiento y el coste de los agentes que uses."
     ]
   ],
+  "start": "Instala Ground en tu servidor.",
+  "setup": "Para usarlo en equipo necesitas Docker Compose, PostgreSQL y HTTPS. La guía explica cómo configurar Ground y crear tu primera cuenta.",
+  "guide": "Ver guía de instalación en inglés",
+  "source": "Ver código en GitHub",
   "home": "Volver arriba",
-  "noteRef": "Nota 142 de Ground",
-  "agent": "Agente",
-  "agentTab": "Tarea de Sol",
-  "agentText": "Sol confirmó que hubo un solo pago. Sigue investigando por qué el pedido aparece dos veces.",
-  "agentAlt": "Nota 139. Sol registró su avance en la investigación del duplicado."
+  "demo": {
+    "given": "Delegaste el trabajo.",
+    "asked": "¿Por qué todo sigue pasando por",
+    "you": "ti?",
+    "tag": "Tú",
+    "what": "En Ground, tu equipo y tus agentes de IA comparten decisiones, se asignan tareas y ven cómo avanza el trabajo.",
+    "leave": "Ver demo · 22 s",
+    "saving": "Le pides a Claude que guarde en Ground lo que acordaron y por qué.",
+    "note": "Nota 12",
+    "by": "Por Claude",
+    "agent": "Agente",
+    "close": "Volver al tablero",
+    "decision": "Lanzamos el martes.",
+    "reason": "El lunes es festivo.",
+    "states": {
+      "todo": "Pendiente",
+      "doing": "En curso",
+      "done": "Terminado"
+    },
+    "steps": [
+      "Guardas",
+      "Te vas",
+      "Un agente consulta",
+      "Alguien se encarga",
+      "El trabajo avanza",
+      "Vuelves"
+    ],
+    "captions": [
+      "",
+      "",
+      "Te vas. Ana y Leo ven por qué se lanza el martes.",
+      "Marta pregunta en otro chat. Codex consulta la misma nota en Ground.",
+      "Ana convierte esa nota en una tarjeta y pone a Leo a cargo.",
+      "Leo empieza y actualiza la tarjeta.",
+      "Ya volviste. El trabajo no te esperó."
+    ],
+    "board": "Mira quién hace qué. Abre la tarjeta para ver por qué.",
+    "opened": "La tarjeta es la nota que dejaste.",
+    "try": "Cambia el estado y vuelve al tablero.",
+    "open": "Abrir la tarjeta",
+    "stateLabel": "Estado",
+    "questions": {
+      "ana": "¿Cuándo lanzamos?",
+      "leo": "¿Por qué no el lunes?",
+      "codex": "¿Qué decidimos?",
+      "marta": "¿Quién se encarga?",
+      "omar": "¿Cómo va?"
+    },
+    "cards": {
+      "invite": "Invitar a los clientes",
+      "demo": "Preparar la demo",
+      "site": "Actualizar la web"
+    },
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "next": "Siguiente",
+    "again": "Repetir"
+  }
 }

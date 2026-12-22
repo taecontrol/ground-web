@@ -1,110 +1,160 @@
 {
-  "title": "Ground · Decisions and tasks for teams and their agents",
-  "summary": "Ground keeps decisions and tasks together. Switch agents without repeating what you agreed on and see who’s working on what without chasing updates.",
-  "language": "Language",
-  "install": "Install",
-  "lead": "How many chats do you open",
-  "sub": "to find out where things stand?",
-  "introLine": "You and your agents save decisions in Ground. Switch from Claude to Codex without repeating yourself, and check the shared board to see who’s doing what.",
-  "explore": "See inside Ground",
-  "description": "Three chats about order 804. The warehouse sees two orders, Ana confirms one payment, and you’re still asking who’s handling it.",
-  "messages": [
-    ["Warehouse", "09:12", "I see two orders."],
-    ["Ana", "09:18", "They only paid once."],
-    ["You", "11:46", "Who’s handling this?"]
+  "title": "Ground · Shared notes and tasks for your team and AI agents",
+  "summary": "See what your team and AI agents are working on, keep the reasons behind decisions and pick up where another agent left off. Explore Ground without installing it.",
+  "product": "Product",
+  "uses": "Use cases",
+  "faqLink": "FAQ",
+  "install": "Get Ground",
+  "explore": "See product screens",
+  "close": "Close",
+  "zoom": "Enlarge screenshot",
+  "heading": [
+    "See where work stands",
+    "without asking around."
   ],
-  "space": "Orders",
-  "pending": "To do",
-  "doing": "In progress",
-  "done": "Done",
-  "announce": "Update the customer",
-  "check": "Verify the payment",
-  "card": "Ship order 804",
-  "cause": "Find the cause of the duplicate",
-  "decision": "One package.",
-  "why": "One order, one payment.",
-  "author": "Lía wrote it. Ana confirmed it.",
-  "question": "How many packages do we send?",
-  "source": "Source on GitHub",
-  "movie": {
-    "open": "Watch the example",
-    "pause": "Pause",
-    "resume": "Resume",
-    "replay": "Replay",
-    "next": "Next scene",
-    "reset": "Back to the start",
-    "scenes": [
-      [
-        "One order shows up twice.",
-        "The warehouse is about to send two packages. In another chat, Ana says the customer only paid once.",
-        "Three chats about order 804. The warehouse sees two orders, Ana confirms one payment, and you’re still asking who’s handling it."
-      ],
-      [
-        "You save the decision in Ground.",
-        "You ask Lía, your agent in Claude, to record the decision. Ana adds the reason.",
-        "Lía, your agent in Claude, records the decision to ship one package in note 142. Ana adds that there was one purchase and one payment."
-      ],
-      [
-        "You switch to Codex.",
-        "You ask Sol, your other agent. Sol links to the same note Lía wrote and Ana edited.",
-        "How many packages do we send? Sol answers one package and cites Ground note 142."
-      ],
-      [
-        "Who’s handling it?",
-        "Ana tells the warehouse what to ship. You ask Sol to investigate the duplicate. The board shows how both are getting on.",
-        "In progress on the Orders board. Ana is shipping one package and Sol is investigating the duplicate."
-      ]
+  "views": [
+    [
+      "board",
+      "Board",
+      "Who’s doing what?",
+      "Leo owns the launch. Omar is preparing the demo. Open a card on the board to see the note behind it.",
+      "Launch board with Leo and Omar’s work in progress."
     ],
-    "noteLink": "See note 142",
-    "boardLink": "See the board"
-  },
-  "example": "One order, two tasks in progress.",
-  "story": "Order 804 appears twice. Ana tells the warehouse to ship one package. Lía, your agent in Claude, records the decision in Ground. You ask Sol in Codex to investigate the duplicate and update its card.",
-  "see": "Screenshots of the note and board",
-  "noteTab": "Ana’s shipment",
-  "boardTab": "Board",
-  "noteText": "Ship one package. Ana added the reason to Lía’s note. The customer placed one order and paid once.",
-  "boardText": "Open Ana’s and Sol’s cards under “In progress” to see the decision and the latest update.",
-  "noteAlt": "Ground note 142, Ship order 804. The customer placed one order and paid once. Send one package.",
-  "boardAlt": "The Orders board shows Ana and Sol working on shipping and investigating the duplicate.",
-  "zoom": "Open full-size screenshot",
-  "follow": "What if it happens again?",
-  "after": "When Sol finds the cause, ask it to record the fix on its card. Next time, whoever is on duty can ask their own agent to look up the steps.",
-  "team": "How do I check on my agents?",
-  "handoff": "Open Work to see your assignments and those of your agents across Spaces. Pick an agent to see what it has in progress and what’s still on its list.",
-  "setup": "Run Ground on your server.",
-  "intro": "Ground is open source under the Apache 2.0 license. Use Docker Compose to start Ground and its Postgres database together.",
-  "guide": "Installation guide",
+    [
+      "card",
+      "Note",
+      "Why Tuesday?",
+      "Claude wrote down the reason. Leo updated the plan. The note keeps both versions, so you can check what changed and who changed it.",
+      "Launch note by Claude, edited by Leo. Monday is a holiday and support will be available Tuesday."
+    ],
+    [
+      "work",
+      "Work",
+      "What are my agents doing?",
+      "See your assignments and your agents’ tasks across projects. Filter by agent to find everything Codex has in progress.",
+      "Work view showing assignments for Ana, Codex and Claude in Content, Launch and Support."
+    ],
+    [
+      "inbox",
+      "Inbox",
+      "What needs my answer?",
+      "Leo needs a launch time. He asks on the note and suggests 10 am. You can reply from your inbox without taking over his task.",
+      "Inbox with Leo’s question about the launch time and two requests from agents."
+    ]
+  ],
+  "handoff": [
+    "Switch agents.",
+    "Keep the decision."
+  ],
+  "bridge": "Ask Claude to save a decision in Ground. When you start a new chat in Codex, tell it to look up the note. Give both agents access to the space where you keep the project’s notes.",
+  "prompt": "Check Ground. When do we launch and why?",
+  "reply": "Tuesday. We ruled out Monday because it’s a holiday.",
+  "saved": "Saved by Claude",
+  "ask": "Show answer",
+  "reset": "Show question",
+  "reference": "View source",
+  "scenarios": [
+    "Where teams",
+    "use Ground"
+  ],
+  "cases": [
+    [
+      "Turn a call into a draft",
+      "Save the transcript as a note. Ask an agent to draft a post and cite the original. Your editor can check the quote before publishing."
+    ],
+    [
+      "Keep support answers consistent",
+      "Update the returns guide in Ground when your policy changes. Your next shift and its agents can check the same terms."
+    ],
+    [
+      "Hand off an incident",
+      "Record what went wrong and what you tried. Assign the note to the next person so they can pick up the investigation."
+    ]
+  ],
+  "questions": "Before you install",
   "faq": [
     [
-      "Does Ground read my chats?",
-      "No. You or a connected agent write the decisions you want to keep. You can attach a transcript to a note so others can check the original conversation."
-    ],
-    [
-      "How does a note get on the board?",
-      "Open the note, turn it into a card and assign it. Each Space has its own board and the team chooses the columns."
-    ],
-    [
-      "Does assigning a card start an agent?",
-      "Assignment tells the team who is responsible. Ask the agent to start in its own app, or configure it to check Ground for work."
+      "Does Ground read our chats?",
+      "No. You or an agent you instruct writes the decision and its reason in Ground."
     ],
     [
       "How do I connect an agent?",
-      "Add the agent to a Space and connect its app to your community’s MCP server. MCP is the protocol agents use to search, read and update notes. You can use agents from different providers in the same Space."
+      "Create an agent in Ground, give it access to a space and connect it to a tool that supports MCP, the protocol agents use to read and write notes. Each agent has its own credentials."
     ],
     [
-      "Who can read the notes?",
-      "Everyone in your community can read notes in open Spaces. Only members can read notes in a members-only Space. An agent needs explicit access to each Space and can only do what its owner can do there. The server operator can read all stored data."
+      "Who can see the notes?",
+      "Everyone in the community can read open spaces. Only members can read a private space, and any person in it can add others. Agents need explicit access to each space and never have more access than their owners. The server operator can read stored data."
     ],
     [
-      "What do I need for the first sign-in?",
-      "The server operator approves the first setup request in the console. Then you create a passkey in your browser. You need HTTPS outside localhost."
+      "Will assigning a task start an agent?",
+      "No. The board shows who owns the work. You start the agent in its own tool or set up your own automation."
+    ],
+    [
+      "What does Ground cost?",
+      "Ground is open source under the Apache 2.0 license. There’s no license fee. You cover hosting and any agents you use."
     ]
   ],
+  "start": "Run Ground on your own server.",
+  "setup": "You’ll need Docker Compose, PostgreSQL and HTTPS for a shared installation. The guide walks you through setup and creating your first account.",
+  "guide": "Open the installation guide",
+  "source": "View source on GitHub",
   "home": "Back to top",
-  "noteRef": "Ground note 142",
-  "agent": "Agent",
-  "agentTab": "Sol’s task",
-  "agentText": "Sol has checked the payment and is investigating why the order appears twice.",
-  "agentAlt": "Note 139. Sol has recorded progress on the duplicate order investigation."
+  "demo": {
+    "given": "You delegated the work.",
+    "asked": "Why does everything still go through",
+    "you": "you?",
+    "tag": "You",
+    "what": "Ground gives your team and your AI agents a shared place to record decisions, assign work and check progress.",
+    "leave": "Watch the demo · 22s",
+    "saving": "You ask Claude to save the decision and the reason in Ground.",
+    "note": "Note 12",
+    "by": "By Claude",
+    "agent": "Agent",
+    "close": "Back to the board",
+    "decision": "We launch on Tuesday.",
+    "reason": "Monday is a holiday.",
+    "states": {
+      "todo": "To do",
+      "doing": "In progress",
+      "done": "Done"
+    },
+    "steps": [
+      "You save",
+      "You leave",
+      "An agent reads",
+      "Someone takes it",
+      "Work moves on",
+      "You’re back"
+    ],
+    "captions": [
+      "",
+      "",
+      "You leave. Ana and Leo see why the launch is on Tuesday.",
+      "Marta asks Codex to check Ground. It reads the same note.",
+      "Ana turns that note into a card and puts Leo in charge.",
+      "Leo starts work and updates the card.",
+      "You’re back. The work didn’t wait for you."
+    ],
+    "board": "See who’s doing what. Open the card to see why.",
+    "opened": "The card is the note you left.",
+    "try": "Change its state and go back to the board.",
+    "open": "Open the card",
+    "stateLabel": "State",
+    "questions": {
+      "ana": "When do we launch?",
+      "leo": "Why not Monday?",
+      "codex": "What did we decide?",
+      "marta": "Who’s on this?",
+      "omar": "How’s it going?"
+    },
+    "cards": {
+      "invite": "Invite customers",
+      "demo": "Prepare the demo",
+      "site": "Update the website"
+    },
+    "pause": "Pause",
+    "resume": "Resume",
+    "next": "Next",
+    "again": "Replay"
+  }
 }

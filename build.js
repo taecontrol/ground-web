@@ -1,62 +1,43 @@
-import { cpSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 
 const origin = "https://ground.taecontrol.com";
 const repo = "https://github.com/taecontrol/ground";
 const read = (file) => readFileSync("src/" + file, "utf8");
-const film = read("film.html").replace("{{board}}", read("board.svg"));
 const escape = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
 function page(lang, path) {
   const c = JSON.parse(read(lang + ".json"));
   const url = origin + path;
-  const words = {
-    ...c,
-    captions: c.movie.scenes
-      .map(
-        ([title, line]) =>
-          `<div class="caption" aria-hidden="true"><p class="headline" role="heading" aria-level="1">${escape(title)}</p><p>${escape(line)}</p></div>`,
-      )
-      .join(""),
-    threads: c.messages
-      .map(
-        ([name, stamp, text], i) => `
-      <g class="message" transform="translate(${(i - 1) * 405} ${[30, -48, 30][i]}) rotate(-7)">
-        <use href="#chat"/>
-        <text x="-119" y="-48" font-size="21" font-weight="560">${escape(name)}</text>
-        <text x="158" y="-49" text-anchor="end" font-size="17" class="mono">${stamp}</text>
-        <text x="-157" y="26" font-size="29" font-weight="530" letter-spacing="-.65">${escape(text)}</text>
-      </g>`,
-      )
-      .join(""),
-    open: c.movie.open,
-    currentEn: lang === "en" ? 'aria-current="page"' : "",
-    currentEs: lang === "es" ? 'aria-current="page"' : "",
-  };
-  const stage = film.replace(/{{(\w+)}}/g, (_, key) => words[key]);
-  function view(name, label, caption, alt) {
-    const image = "/" + lang + "-" + name;
-    return `<input class="sr" type="radio" name="view" id="${name}-view" ${name === "board" ? "checked" : ""}>
-    <label for="${name}-view">${label}</label>
-    <figure>
-      <figcaption>${caption}</figcaption>
-      <div class="shot">
+  const language = lang === "en"
+    ? '<a class="lang" href="/es" lang="es" hreflang="es">Español</a>'
+    : '<a class="lang" href="/" lang="en" hreflang="en">English</a>';
+  const stage = read("film.html").replace(/{{([\w.]+)}}/g, (_, key) => {
+    if (key === "language") return language;
+    return escape(key.startsWith("demo.") ? c.demo[key.slice(5)] : c[key]);
+  });
+  const headline = ([first, last]) => `<h2>${first} <span>${last}</span></h2>`;
+  const icon = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
+  const question = ([name, label, title], index) => `
+    <input class="unseen" type="radio" id="${name}" name="view" aria-describedby="${name}-description" ${index === 0 ? "checked" : ""}>
+    <label for="${name}">${icon(name + "-icon")}<span>${label}</span><strong>${title}</strong></label>`;
+  const screen = ([name, label, title, description, alt]) => `
+    <figure class="${name}-screen">
+      <figcaption id="${name}-description"><strong>${title}</strong>${description}</figcaption>
+      <a class="shot" href="/${lang}-${name}-desktop.webp" aria-label="${c.zoom} · ${label}">
         <picture>
-          <source media="(max-width:700px)" srcset="${image}-phone.webp" width="390" height="640">
-          <img src="${image}-desktop.webp" alt="${alt}" width="1200" height="640" loading="lazy">
+          <source media="(max-width: 36rem)" srcset="/${lang}-${name}-phone.webp" width="390" height="640">
+          <img src="/${lang}-${name}-desktop.webp" alt="${alt}" width="1200" height="640" loading="lazy">
         </picture>
-        ${
-          name === "board"
-            ? `<label aria-hidden="true" class="hotspot ana" for="card-view"></label>
-        <label aria-hidden="true" class="hotspot sol" for="agent-view"></label>`
-            : ""
-        }
-        <a class="zoom" href="${image}-desktop.webp" aria-label="${c.zoom} · ${label}">
-        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M14 4H20V10 M20 4L13 11 M10 20H4V14 M4 20L11 13"/></svg>
-        </a>
-      </div>
+        <span>${icon("expand")}</span>
+      </a>
     </figure>`;
-  }
+  const item = ([title, description], i) => `
+    <article>
+      ${icon(["pages", "guide", "relay"][i])}
+      <h3>${title}</h3>
+      <p>${description}</p>
+    </article>`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -76,48 +57,93 @@ function page(lang, path) {
 <meta property="og:title" content="${c.title}">
 <meta property="og:description" content="${escape(c.summary)}">
 <meta property="og:image" content="${origin}/share-${lang}.png">
-<meta property="og:image:alt" content="${c.description}">
+<meta property="og:image:alt" content="${escape(c.summary)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
 <link rel="preload" as="font" href="/outfit.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/film.css">
 <link rel="stylesheet" href="/site.css">
-<script type="application/json" id="scenes">${JSON.stringify(c.movie).replaceAll("<", "\\u003c")}</script>
+<script type="application/json" id="story">${JSON.stringify(c.demo).replaceAll("<", "\\u003c")}</script>
 <script src="/film.js" defer></script>
+<script src="/site.js" defer></script>
 </head>
 <body id="top">
+${read("symbols.svg")}
 <main>
-<section class="film" data-scene="0" aria-label="Ground">${stage}</section>
-<section class="example" id="example">
-<div class="wrap">
-<div class="pair"><h2>${c.example}</h2><p>${c.story}</p></div>
-<fieldset>
-<legend class="sr">${c.see}</legend>
-${view("board", c.boardTab, c.boardText, c.boardAlt)}
-${view("card", c.noteTab, c.noteText, c.noteAlt)}
-${view("agent", c.agentTab, c.agentText, c.agentAlt)}
-</fieldset>
-<div class="pair use">
-<div><h3>${c.follow}</h3><p>${c.after}</p></div>
-<div><h3>${c.team}</h3><p>${c.handoff}</p></div>
-</div>
-</div>
+${stage}
+<section id="product" class="wrap section">
+  ${headline(c.heading)}
+  <fieldset class="screens">
+    <legend class="unseen">${c.product}</legend>
+    ${c.views.map(question).join("")}
+    ${c.views.map(screen).join("")}
+  </fieldset>
+  <dialog aria-label="${c.product}">
+    <button type="button" aria-label="${c.close}">${icon("cross")}</button>
+  </dialog>
+</section>
+<section class="handoff" id="agents">
+  <div class="wrap section split">
+    <div>
+      ${headline(c.handoff)}
+      <p>${c.bridge}</p>
+    </div>
+    <div class="exchange">
+      <div class="source-note">
+        <p>${icon("mark")}Ground · ${c.demo.note}</p>
+        <strong>${c.demo.decision}</strong>
+        <p>${c.demo.reason}</p>
+        <span>${c.saved}</span>
+      </div>
+      <div class="agent">
+        <strong>Codex</strong>
+        <div class="lookup">
+          <p>${c.prompt}</p>
+        <div class="response" aria-live="polite">
+          <p>${c.reply}</p>
+          <a href="#product">${c.reference} · ${c.demo.note}${icon("next")}</a>
+        </div>
+        </div>
+        <button type="button" hidden data-reset="${c.reset}" data-ask="${c.ask}"><span>${c.ask}</span>${icon("next")}</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="uses" class="wrap section">
+  ${headline(c.scenarios)}
+  ${c.cases.map(item).join("")}
+</section>
+<section id="faq">
+  <div class="wrap section split">
+    <h2>${c.questions}</h2>
+    <div>${c.faq.map(([q, a]) => `<details><summary>${q}${icon("plus")}</summary><p>${a}</p></details>`).join("\n")}</div>
+  </div>
 </section>
 <section id="install">
-<div class="wrap pair">
-<div><h2>${c.setup}</h2><p>${c.intro}</p>
-<div class="actions"><a class="guide" href="${repo}#install">${c.guide}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-<a href="${repo}">${c.source}</a></div></div>
-<div class="faq">${c.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n")}</div>
-</div>
+  <div class="wrap section">
+    <h2>${c.start}</h2>
+    <p>${c.setup}</p>
+    <div class="actions">
+      <a href="${repo}#install">${c.guide}${icon("out")}</a>
+      <a href="${repo}">${c.source}${icon("out")}</a>
+    </div>
+  </div>
 </section>
 </main>
-<footer class="wrap"><a href="#top"><img src="/favicon.svg" alt="" width="26" height="26">Ground</a><a href="#top">${c.home}</a></footer>
+<footer class="wrap end">
+  <a class="brand" href="#top">${icon("mark")}Ground</a>
+  ${language}
+  <a href="#top">${c.home}${icon("next")}</a>
+</footer>
 </body>
 </html>`;
 }
 
 rmSync("dist", { recursive: true, force: true });
 cpSync("static", "dist", { recursive: true });
+for (const file of readdirSync("src/screens")) {
+  if (file.endsWith(".webp")) cpSync("src/screens/" + file, "dist/" + file);
+}
 writeFileSync("dist/index.html", page("en", "/"));
 writeFileSync("dist/es.html", page("es", "/es"));
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);

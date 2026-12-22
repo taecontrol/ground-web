@@ -1,0 +1,32 @@
+<svg class="symbols" aria-hidden="true" focusable="false">
+  <symbol id="board-icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m6-16v16"/></symbol>
+  <symbol id="card-icon" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h3"/></symbol>
+  <symbol id="work-icon" viewBox="0 0 24 24"><path d="M3 5l2 2 3-4m-5 9 2 2 3-4m-5 9 2 2 3-4m4-12h9m-9 7h9m-9 7h9"/></symbol>
+  <symbol id="inbox-icon" viewBox="0 0 24 24"><path d="M2 13l4-9h12l4 9v7H2zm0 0h6l1 3h6l1-3h6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="pages" viewBox="0 0 128 100">
+    <g transform="translate(7 21) skewY(-12)">
+      <rect x="4" y="8" width="76" height="59" rx="7" fill="#adc3ff"/>
+      <rect x="16" y="16" width="76" height="59" rx="7" fill="#dee7ff"/>
+      <rect x="28" y="24" width="76" height="59" rx="7" fill="white"/>
+      <path d="M40 52v5m6-11v17m6-23v29m6-19v9m6-16v21m6-28v35m6-24v12m6-15v19m6-13v7" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="guide" viewBox="0 0 128 100">
+    <path d="M10 26q29-12 54 6 25-18 54-6v57q-31-9-54 8-23-17-54-8Z" fill="#adc3ff"/>
+    <path d="M10 18q29-12 54 6 25-18 54-6v57q-31-9-54 8-23-17-54-8Z" fill="white"/>
+    <path d="M64 24v59M22 30q14-4 29 2M22 41q14-4 29 2M22 52q14-4 23 0"/>
+    <path d="M83 14q10-3 19-2v38l-10-6-9 9Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="relay" viewBox="0 0 128 100">
+    <g transform="translate(5 20) skewY(-10)">
+      <rect x="7" y="0" width="61" height="60" rx="8" fill="#adc3ff"/>
+      <rect x="18" y="9" width="61" height="60" rx="8" fill="white"/>
+      <path d="m30 26 4 4 8-9m-12 22 4 4 8-9M50 26h16M50 43h9"/>
+      <rect x="63" y="37" width="50" height="43" rx="9" fill="currentColor"/>
+      <path d="M76 58h24m-9-9 9 9-9 9" stroke="white" stroke-width="3"/>
+    </g>
+  </symbol>
+</svg>
