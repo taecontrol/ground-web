@@ -82,12 +82,20 @@ a:hover {
 }
 
 .script {
+  display: grid;
   position: relative;
   padding-top: clamp(22px, 4svh, 56px);
   z-index: 1;
   pointer-events: none;
 }
+.caption {
+  grid-area: 1/1;
+}
+.caption[aria-hidden="true"] {
+  opacity: 0;
+}
 .headline {
+  color: white;
   margin: 0;
   font-size: clamp(36px, min(5.7vw, 9.3svh), 94px);
   line-height: 1.01;
@@ -101,7 +109,7 @@ a:hover {
 .sub {
   color: #dbeaff;
 }
-#line {
+.caption > p:last-child {
   color: var(--sky);
   line-height: 1.32;
   font-size: clamp(18px, min(1.8vw, 3svh), 28px);
@@ -153,12 +161,21 @@ a:hover {
   letter-spacing: -0.5px;
 }
 .s {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
 }
-.film[data-scene="2"] .s2,
-.film[data-scene="3"] .s3,
-.film[data-scene="4"] .s4 {
-  display: inline;
+[data-scene="2"] .s2,
+[data-scene="3"] .s3,
+[data-scene="4"] .s4 {
+  visibility: visible;
+  opacity: 1;
+}
+.film:has(#play[hidden]) #board {
+  max-width: 1950px;
+  margin-inline: auto;
+}
+#play {
+  min-width: 206px;
 }
 .player {
   position: relative;
@@ -194,7 +211,7 @@ button:hover {
   background: white;
 }
 button:active {
-  transform: translateY(1px);
+  background: #dbeaff;
 }
 .track {
   display: flex;
@@ -263,10 +280,13 @@ button:active {
   .script {
     padding-top: clamp(18px, 3.2svh, 34px);
   }
-  #line {
+  .caption > p:last-child {
     font-size: clamp(16px, 4.5vw, 21px);
     line-height: 1.29;
     margin-top: 14px;
+  }
+  #play {
+    min-width: 200px;
   }
   .controls {
     height: 98px;
@@ -306,22 +326,21 @@ button:active {
     padding: 0 14px;
     font-size: 15px;
   }
-  .film:has(#play[hidden]) .controls {
-    display: flex;
-  }
   .film:has(#play[hidden]) #board {
-    width: min(245%, 272cqh);
+    width: min(100cqw * 1300 / 462, 100cqh * 1300 / 554);
+    max-width: none;
+    right: auto;
     left: 50%;
     transform: translateX(-50%);
   }
   .film:has(#play[hidden]) .message:nth-child(1) {
-    transform: translate(-34px, -134px) rotate(-5deg) scale(0.82);
+    transform: translate(-35px, -175px) rotate(-4deg);
   }
   .film:has(#play[hidden]) .message:nth-child(2) {
-    transform: translate(34px, 0) rotate(-5deg) scale(0.82);
+    transform: translate(35px, 0) rotate(-4deg);
   }
   .film:has(#play[hidden]) .message:nth-child(3) {
-    transform: translate(-34px, 134px) rotate(-5deg) scale(0.82);
+    transform: translate(-35px, 175px) rotate(-4deg);
   }
 }
 @media (max-width: 700px) and (max-height: 690px) {
@@ -334,7 +353,7 @@ button:active {
   .headline {
     font-size: clamp(26px, 7.8vw, 34px);
   }
-  #line {
+  .caption > p:last-child {
     font-size: 15px;
     line-height: 1.22;
     margin-top: 10px;
@@ -519,8 +538,8 @@ h3 + p {
   margin: 0;
 }
 fieldset {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, max-content) minmax(0, 1fr);
   gap: 0 26px;
   border: 0;
   padding: 0;
@@ -543,14 +562,18 @@ input:checked + label {
   box-shadow: inset 0 -3px #2146ed;
 }
 figure {
-  display: none;
-  order: 1;
-  flex-basis: 100%;
+  display: grid;
+  grid-area: 2/1/4/-1;
+  grid-template-rows: subgrid;
+
+  visibility: hidden;
+  opacity: 0;
   border-top: 1px solid #bdcdff;
   min-width: 0;
 }
 input:checked + label + figure {
-  display: block;
+  visibility: visible;
+  opacity: 1;
 }
 figcaption {
   margin: 20px 0 28px;
@@ -565,10 +588,29 @@ figcaption {
 }
 .shot {
   position: relative;
-  cursor: zoom-in;
+  align-self: start;
   box-shadow: 0 18px 56px #10267f20;
 }
-.shot svg {
+.hotspot {
+  position: absolute;
+  left: 50.4%;
+  width: 25.1%;
+  height: 14%;
+  padding: 0;
+  border-radius: 9px;
+}
+.ana {
+  top: 31.5%;
+}
+.sol {
+  top: 46.8%;
+}
+.hotspot:hover {
+  box-shadow: inset 0 0 0 2px var(--ocean);
+  background: #2146ed0a;
+}
+.zoom {
+  cursor: zoom-in;
   position: absolute;
   bottom: 16px;
   right: 16px;
@@ -579,7 +621,12 @@ figcaption {
   border-radius: 10px;
   box-shadow: 0 3px 14px #10267f22;
 }
-.shot:hover svg {
+.zoom svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.zoom:hover {
   background: var(--ocean);
   color: white;
 }
@@ -696,7 +743,18 @@ footer a:first-child {
     max-width: 390px;
     margin-inline: auto;
   }
-  .shot svg {
+  .hotspot {
+    left: 13.5%;
+    width: 73%;
+    height: 14%;
+  }
+  .ana {
+    top: 39%;
+  }
+  .sol {
+    top: 54.4%;
+  }
+  .zoom {
     bottom: 6px;
     right: 6px;
     width: 32px;
@@ -704,14 +762,80 @@ footer a:first-child {
     padding: 6px;
   }
   fieldset {
-    column-gap: 14px;
+    column-gap: clamp(8px, 3vw, 15px);
   }
   label {
-    font-size: clamp(15px, 4.25vw, 19px);
+    font-size: clamp(14px, 4vw, 19px);
   }
 }
 @media (max-width: 360px) {
   .wrap {
     width: calc(100% - 30px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caption,
+  .s {
+    transition:
+      opacity 0.4s ease 0.28s,
+      transform 0.55s ease 0.16s,
+      visibility 0s 0.25s;
+  }
+  .caption[aria-hidden="true"],
+  .s:not(.film[data-scene="2"] .s2, .film[data-scene="3"] .s3, .film[data-scene="4"] .s4) {
+    transform: translateY(-5px);
+    transition:
+      opacity 0.31s ease,
+      transform 0.38s ease,
+      visibility 0s 0.32s;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.24s;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  button,
+  a,
+  label,
+  summary,
+  summary:after {
+    transition:
+      color 0.18s,
+      background-color 0.18s,
+      background-size 0.18s,
+      box-shadow 0.2s;
+  }
+  figure {
+    transition:
+      opacity 0.24s ease,
+      visibility 0s 0.24s;
+  }
+  input:checked + label + figure {
+    transition:
+      opacity 0.24s ease,
+      visibility 0s;
+  }
+  input:not(:checked) + label + figure {
+    pointer-events: none;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        height 0.28s ease,
+        opacity 0.22s ease,
+        content-visibility 0.28s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
   }
 }

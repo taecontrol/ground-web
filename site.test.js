@@ -56,12 +56,14 @@ for (const [lang, path, answer] of [
       await img.evaluate((el) => el.decode());
       assert.ok((await img.evaluate((el) => el.currentSrc)).endsWith(lang + "-board-phone.webp"));
       await page.locator("summary").first().click();
-      assert.ok(await page.locator("details[open] p").isVisible());
+      await page.locator("details[open] p").waitFor({ state: "visible" });
       assert.equal(
         await page.locator(".guide").getAttribute("href"),
         "https://github.com/taecontrol/ground#install",
       );
       await page.locator(".languages a:not([aria-current])").click();
+      await page.waitForLoadState("load");
+      await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator("html").getAttribute("lang"), lang === "en" ? "es" : "en");
     },
   );
@@ -142,4 +144,95 @@ test("play, pause, resume and replay the 20-second example", async (t) => {
   await page.clock.fastForward(15100);
   await page.getByRole("button", { name: "Replay" }).click();
   assert.equal(await page.locator("#time").textContent(), "0:00");
+});
+
+for (const viewport of [
+  { width: 1280, height: 820 },
+  { width: 390, height: 844 },
+]) {
+  test(
+    "the illustration and controls stay in place without a hover tooltip at " +
+      viewport.width +
+      "px",
+    async (t) => {
+      const page = await visit(t, "/es", { viewport });
+      const board = page.locator("#board");
+      const play = page.locator("#play");
+      const opening = await board.boundingBox();
+      const button = await play.boundingBox();
+      await page.clock.install();
+      await play.click();
+      for (const offset of [1200, 5000, 5000, 5000]) {
+        await page.clock.fastForward(offset);
+        assert.deepEqual(await board.boundingBox(), opening);
+        assert.deepEqual(await play.boundingBox(), button);
+      }
+      await board.hover();
+      assert.equal(await board.locator("title").count(), 0);
+      const description = await board.getAttribute("aria-labelledby");
+      assert.match(await page.locator("#" + description).textContent(), /Ana.*Sol/);
+    },
+  );
+}
+
+test("open either in-progress card from the illustrated example", async (t) => {
+  const page = await visit(t, "/", { viewport: { width: 390, height: 844 } });
+  for (const name of ["card", "agent"]) {
+    await page.locator('label[for="board-view"]').click();
+    await page.locator('.shot label[for="' + name + '-view"]').click();
+    assert.ok(await page.locator("#" + name + "-view").isChecked());
+    await page.locator("#board-view + label + figure").waitFor({ state: "hidden" });
+    const image = page.locator("figure:visible img");
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((img) => img.decode());
+    assert.ok((await image.evaluate((img) => img.currentSrc)).endsWith(name + "-phone.webp"));
+  }
+});
+test("the first paint matches the interactive layout even with a delayed script", async (t) => {
+  const page = await visit(t, "/es", { viewport: { width: 390, height: 844 } });
+  let release;
+  const hold = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/film.js", async (route) => {
+    await hold;
+    await route.fallback();
+  });
+  await page.reload({ waitUntil: "commit" });
+  await page.locator("#threads").waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const before = await page
+    .locator("#guides,#threads,.legend")
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+  release();
+  await page.locator("#play").waitFor();
+  const after = await page
+    .locator("#guides,#threads,.legend")
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+  for (let index = 0; index < before.length; index++)
+    for (const prop of ["x", "y", "width", "height"])
+      assert.ok(Math.abs(before[index][prop] - after[index][prop]) < 1, prop + " stays in place");
+});
+
+test("pausing mid-transition keeps a readable heading and the citation always opens its note", async (t) => {
+  const page = await visit(t, "/", {});
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:02"));
+  const play = page.locator("#play");
+  await play.click();
+  await page.clock.runFor(350);
+  await play.click();
+  const heading = page.getByRole("heading", { level: 1 });
+  await heading.waitFor();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  assert.equal(await heading.evaluate((el) => getComputedStyle(el.parentNode).opacity), "1");
+  await play.click();
+  await page.clock.fastForward(11000);
+  await page.locator("#citation").waitFor();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const link = await page.locator("#citation").boundingBox();
+  await page.clock.fastForward(3730);
+  assert.equal(await page.locator(".film").getAttribute("data-scene"), "4");
+  await page.mouse.click(link.x + link.width / 2, link.y + link.height / 2);
+  assert.ok(await page.locator("#card-view").isChecked());
 });

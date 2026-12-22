@@ -12,10 +12,16 @@ function page(lang, path) {
   const url = origin + path;
   const words = {
     ...c,
+    captions: c.movie.scenes
+      .map(
+        ([title, line]) =>
+          `<div class="caption" aria-hidden="true"><p class="headline" role="heading" aria-level="1">${escape(title)}</p><p>${escape(line)}</p></div>`,
+      )
+      .join(""),
     threads: c.messages
       .map(
         ([name, stamp, text], i) => `
-      <g class="message" transform="translate(${(i - 1) * 393} ${[20, -38, 35][i]}) rotate(-7)">
+      <g class="message" transform="translate(${(i - 1) * 405} ${[30, -48, 30][i]}) rotate(-7)">
         <use href="#chat"/>
         <text x="-119" y="-48" font-size="21" font-weight="560">${escape(name)}</text>
         <text x="158" y="-49" text-anchor="end" font-size="17" class="mono">${stamp}</text>
@@ -30,23 +36,32 @@ function page(lang, path) {
   const stage = film.replace(/{{(\w+)}}/g, (_, key) => words[key]);
   function view(name, label, caption, alt) {
     const image = "/" + lang + "-" + name;
-    return `<input class="sr" type="radio" name="view" id="${name}-view" ${name === "card" ? "checked" : ""}>
+    return `<input class="sr" type="radio" name="view" id="${name}-view" ${name === "board" ? "checked" : ""}>
     <label for="${name}-view">${label}</label>
     <figure>
       <figcaption>${caption}</figcaption>
-      <a class="shot" href="${image}-desktop.webp" aria-label="${c.zoom} · ${label}">
+      <div class="shot">
         <picture>
           <source media="(max-width:700px)" srcset="${image}-phone.webp" width="390" height="640">
           <img src="${image}-desktop.webp" alt="${alt}" width="1200" height="640" loading="lazy">
         </picture>
+        ${
+          name === "board"
+            ? `<label aria-hidden="true" class="hotspot ana" for="card-view"></label>
+        <label aria-hidden="true" class="hotspot sol" for="agent-view"></label>`
+            : ""
+        }
+        <a class="zoom" href="${image}-desktop.webp" aria-label="${c.zoom} · ${label}">
         <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M14 4H20V10 M20 4L13 11 M10 20H4V14 M4 20L11 13"/></svg>
-      </a>
+        </a>
+      </div>
     </figure>`;
   }
   return `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${c.title}</title>
 <meta name="description" content="${escape(c.summary)}">
@@ -77,8 +92,9 @@ function page(lang, path) {
 <div class="pair"><h2>${c.example}</h2><p>${c.story}</p></div>
 <fieldset>
 <legend class="sr">${c.see}</legend>
-${view("card", c.noteTab, c.noteText, c.noteAlt)}
 ${view("board", c.boardTab, c.boardText, c.boardAlt)}
+${view("card", c.noteTab, c.noteText, c.noteAlt)}
+${view("agent", c.agentTab, c.agentText, c.agentAlt)}
 </fieldset>
 <div class="pair use">
 <div><h3>${c.follow}</h3><p>${c.after}</p></div>

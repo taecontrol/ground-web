@@ -20,7 +20,7 @@
   "announce": "Update the customer",
   "check": "Verify the payment",
   "card": "Ship order 804",
-  "cause": "Investigate duplicate",
+  "cause": "Find the cause of the duplicate",
   "decision": "One package.",
   "why": "One order, one payment.",
   "author": "Lía wrote it. Ana confirmed it.",
@@ -46,25 +46,25 @@
       ],
       [
         "You switch to Codex.",
-        "You ask Sol, your other agent. Sol answers and links to the note Ana edited.",
+        "You ask Sol, your other agent. Sol links to the same note Lía wrote and Ana edited.",
         "How many packages do we send? Sol answers one package and cites Ground note 142."
       ],
       [
         "Who’s handling it?",
-        "Ana handles shipping. Sol investigates the duplicate. Both tasks are on the board, so you can check without asking for updates.",
-        "In progress on the Orders board. Ana is shipping order 804 and Sol is investigating the duplicate."
+        "Ana tells the warehouse what to ship. You ask Sol to investigate the duplicate. The board shows how both are getting on.",
+        "In progress on the Orders board. Ana is shipping one package and Sol is investigating the duplicate."
       ]
     ],
     "noteLink": "See note 142",
     "boardLink": "See the board"
   },
-  "example": "One order. Two entries. What do we ship?",
-  "story": "The warehouse sees two orders. You ask Lía, your agent in Claude, to record what you agreed with Ana. Days later, Sol, your agent in Codex, can look it up even though it missed the conversation.",
+  "example": "One order, two tasks in progress.",
+  "story": "Order 804 appears twice. Ana tells the warehouse to ship one package. Lía, your agent in Claude, records the decision in Ground. You ask Sol in Codex to investigate the duplicate and update its card.",
   "see": "Screenshots of the note and board",
-  "noteTab": "Why just one?",
-  "boardTab": "Who’s doing what?",
+  "noteTab": "Ana’s shipment",
+  "boardTab": "Board",
   "noteText": "Ship one package. Ana added the reason to Lía’s note. The customer placed one order and paid once.",
-  "boardText": "Two cards are in progress. Ana is shipping order 804. Sol, an agent, is investigating why the order appeared twice.",
+  "boardText": "Open Ana’s and Sol’s cards under “In progress” to see the decision and the latest update.",
   "noteAlt": "Ground note 142, Ship order 804. The customer placed one order and paid once. Send one package.",
   "boardAlt": "The Orders board shows Ana and Sol working on shipping and investigating the duplicate.",
   "zoom": "Open full-size screenshot",
@@ -102,5 +102,9 @@
     ]
   ],
   "home": "Back to top",
-  "noteRef": "Ground note 142"
+  "noteRef": "Ground note 142",
+  "agent": "Agent",
+  "agentTab": "Sol’s task",
+  "agentText": "Sol has checked the payment and is investigating why the order appears twice.",
+  "agentAlt": "Note 139. Sol has recorded progress on the duplicate order investigation."
 }

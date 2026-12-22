@@ -46,25 +46,25 @@
       ],
       [
         "Cambias a Codex.",
-        "Le preguntas a Sol, tu otro agente. Te responde con la nota que editó Ana.",
-        "¿Cuántos paquetes enviamos? Sol responde que un solo paquete y cita la nota 142 de Ground."
+        "Le preguntas a Sol, tu otro agente. Te responde con la nota de Lía que editó Ana.",
+        "¿Cuántos paquetes enviamos? Sol responde «un solo paquete» y cita la nota 142 de Ground."
       ],
       [
         "¿Quién se encarga?",
-        "Ana prepara el envío y Sol investiga el duplicado. En el tablero ves ambas tareas sin pedirles un informe.",
-        "En curso en el tablero de Pedidos. Ana envía el pedido 804 y Sol investiga el duplicado."
+        "Ana avisa a Almacén y coordina el envío. Le pides a Sol que investigue el duplicado. El tablero muestra el avance de ambos.",
+        "En curso en el tablero de Pedidos. Ana envía un solo paquete y Sol investiga el duplicado."
       ]
     ],
     "noteLink": "Ver la nota 142",
     "boardLink": "Ver el tablero"
   },
-  "example": "Un pedido aparece dos veces. ¿Qué enviamos?",
-  "story": "Almacén ve dos pedidos. Le pides a Lía, tu agente en Claude, que anote en Ground lo que acordaron con Ana. Días después, Sol, tu agente en Codex, puede consultar la misma nota aunque no haya participado en la conversación.",
+  "example": "Un pedido, dos tareas en curso.",
+  "story": "El pedido 804 aparece dos veces. Ana avisa por chat a Almacén que envíen un solo paquete. Lía, tu agente en Claude, guarda la decisión en Ground. Le pides a Sol en Codex que revise el duplicado y actualice su tarjeta.",
   "see": "Capturas de la nota y el tablero",
-  "noteTab": "¿Por qué solo uno?",
-  "boardTab": "¿Quién hace qué?",
+  "noteTab": "Envío de Ana",
+  "boardTab": "Tablero",
   "noteText": "Un solo paquete. Ana añadió a la nota de Lía que el cliente hizo una sola compra y pagó una vez.",
-  "boardText": "Hay dos tarjetas en curso. Ana se encarga de enviar el pedido 804. Sol, un agente, investiga por qué aparece dos veces.",
+  "boardText": "Abre las tarjetas de Ana y Sol en la columna «En curso» para ver qué decidió el equipo y cómo va la investigación.",
   "noteAlt": "Nota 142 de Ground, Enviar el pedido 804. El cliente hizo una compra y pagó una vez. Enviar un solo paquete.",
   "boardAlt": "En el tablero de Pedidos, Ana tiene el envío en curso y Sol investiga el duplicado.",
   "zoom": "Abrir captura a tamaño completo",
@@ -102,5 +102,9 @@
     ]
   ],
   "home": "Volver arriba",
-  "noteRef": "Nota 142 de Ground"
+  "noteRef": "Nota 142 de Ground",
+  "agent": "Agente",
+  "agentTab": "Tarea de Sol",
+  "agentText": "Sol confirmó que hubo un solo pago. Sigue investigando por qué el pedido aparece dos veces.",
+  "agentAlt": "Nota 139. Sol registró su avance en la investigación del duplicado."
 }
