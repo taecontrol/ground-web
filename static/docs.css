@@ -164,3 +164,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .tools { gap: 0; }
   .tool,.mobile-menu { min-width: 2.25rem; }
 }
+
+@media (max-width: 19rem) {
+  .top .brand { font-size: 0; gap: 0; }
+  .top-inner { padding-inline: 4vw; }
+  .tool,.mobile-menu { min-width: min(2.25rem,16vw); }
+}

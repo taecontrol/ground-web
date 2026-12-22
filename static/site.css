@@ -375,3 +375,11 @@ details[open] svg { rotate: 45deg; }
   .top nav .lang { font-size: 0; }
   .top nav .lang::before { content: attr(lang); text-transform: uppercase; font-size: 1rem; }
 }
+
+@media (max-width: 19rem) {
+  .top .brand { font-size: 0; gap: 0; }
+  .top { padding-inline: 4vw; }
+  .top nav { margin-right: 0; }
+  .top nav a { gap: 0; padding-inline: 2vw; font-size: min(1rem,7vw); }
+  .top nav .lang::before { font-size: min(1rem,7vw); }
+}

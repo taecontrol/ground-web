@@ -13,7 +13,11 @@ function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   menu.querySelector("use").setAttribute("href", open ? "#close" : "#menu");
   for (const region of document.querySelectorAll(".hero,main,.right,.skip")) region.inert = open;
-  if (open) $('.chapter-nav [aria-current="page"]').focus();
+  if (open) {
+    const current = $('.chapter-nav [aria-current="page"]');
+    current.closest("details").open = true;
+    current.focus();
+  }
 }
 
 menu.hidden = false;
@@ -48,7 +52,6 @@ function filter() {
 }
 
 function openSearch() {
-  toggleMenu(false);
   input.value = "";
   filter();
   dialog.showModal();
@@ -61,6 +64,7 @@ $(".dialog-close").onclick = () => dialog.close();
 $(".empty button").onclick = openSearch;
 input.oninput = filter;
 dialog.onclick = event => {
+  if (event.target.closest("a")) toggleMenu(false);
   if (event.target === dialog || event.target.closest("a")) dialog.close();
 };
 document.addEventListener("keydown", event => {
@@ -91,7 +95,7 @@ function highlight() {
     if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
-  language.hash = scrollY ? current.id : "";
+  language.hash = scrollY || target ? current.id : "";
 }
 $(".local").onclick = event => {
   if (event.target.closest("a")) $(".local").open = false;

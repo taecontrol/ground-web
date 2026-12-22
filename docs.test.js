@@ -107,3 +107,50 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
     assert.ok(page.url().endsWith("/configuration"));
   });
 }
+
+test("an explicit Markdown charset gets the preferred representation", async () => {
+  const headers = { accept: "text/markdown; charset=utf-8, text/html;q=0.3" };
+  const response = await fetch(origin + "/docs/0.2/installation", { headers });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "text/markdown; charset=utf-8");
+});
+
+test("language switch keeps a selected section even when the whole page fits", async t => {
+  const page = await browser.newPage({ viewport: {width: 1920, height: 1080}, reducedMotion: "reduce" });
+  t.after(() => page.close());
+  await page.goto(origin + "/docs/0.2/search");
+  await page.locator('.desktop a[href="#filters"]').click();
+  await page.locator(".language").click();
+  assert.equal(page.url(), origin + "/es/docs/0.2/search#filters");
+});
+
+test("large default type leaves the mobile header controls reachable", async t => {
+  const page = await browser.newPage({ viewport: {width: 320, height: 568}, reducedMotion: "reduce" });
+  t.after(() => page.close());
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.setFontSizes", {fontSizes: {standard: 24}});
+  for (const path of ["/es/docs", "/es"]) {
+    await page.goto(origin + path);
+    await page.evaluate(() => document.fonts.ready);
+    const actions = page.locator(".top-inner button:visible, .top-inner a:visible, .crowd .top a:visible");
+    for (const action of await actions.all()) {
+      const box = await action.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= 320, await action.getAttribute("class"));
+      await action.click({trial: true, timeout: 3000});
+    }
+  }
+});
+
+test("canceling search returns keyboard focus to the mobile chapter list", async t => {
+  const page = await browser.newPage({ viewport: {width: 390, height: 844}, reducedMotion: "reduce" });
+  t.after(() => page.close());
+  await page.goto(origin + "/es/docs");
+  await page.locator(".mobile-menu").press("Enter");
+  await page.keyboard.press("Tab");
+  const link = page.locator('.chapter-nav a[href$="/first-steps"]');
+  assert.ok(await link.evaluate(el => el.matches(":focus")));
+  await page.keyboard.press("Control+k");
+  await page.locator("dialog input").press("Escape");
+  await page.locator("dialog").waitFor({state: "hidden"});
+  assert.ok(await link.evaluate(el => el.matches(":focus")));
+});
