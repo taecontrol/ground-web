@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+
+<symbol id="search-icon" viewBox="0 0 20 20"><circle cx="8.7" cy="8.7" r="5.25"/><path d="m12.5 12.5 4 4"/></symbol>
+<symbol id="globe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.1"/><path d="M3 10h14M10 3a13 13 0 0 1 0 14 13 13 0 0 1 0-14Z"/></symbol>
+<symbol id="menu" viewBox="0 0 20 20"><path d="M3.5 5.5h13m-13 4.5h13m-13 4.5h13"/></symbol>
+<symbol id="chevron" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></symbol>
+<symbol id="list" viewBox="0 0 20 20"><path d="M7 5h9M7 10h9M7 15h9M3.5 5h.1m-.1 5h.1m-.1 5h.1"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="1.5"/><path d="M4 13.5h-.4A1.6 1.6 0 0 1 2 12V4a2 2 0 0 1 2-2h8a1.6 1.6 0 0 1 1.5 1.6V4"/></symbol>
+<symbol id="close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M3.5 10h12m-5-5 5 5-5 5"/></symbol>
+</svg>

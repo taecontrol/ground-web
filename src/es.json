@@ -4,6 +4,7 @@
   "product": "Producto",
   "uses": "Casos de uso",
   "faqLink": "Preguntas",
+  "docs": "Docs",
   "install": "Instalar",
   "explore": "Ver pantallas de Ground",
   "close": "Cerrar",
@@ -96,7 +97,7 @@
   ],
   "start": "Instala Ground en tu servidor.",
   "setup": "Para usarlo en equipo necesitas Docker Compose, PostgreSQL y HTTPS. La guía explica cómo configurar Ground y crear tu primera cuenta.",
-  "guide": "Ver guía de instalación en inglés",
+  "guide": "Ver guía de instalación",
   "source": "Ver código en GitHub",
   "home": "Volver arriba",
   "demo": {

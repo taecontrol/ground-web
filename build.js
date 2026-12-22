@@ -1,3 +1,4 @@
+import { buildDocs } from "./docs.js";
 import { cpSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 
 const origin = "https://ground.taecontrol.com";
@@ -13,6 +14,7 @@ function page(lang, path) {
     ? '<a class="lang" href="/es" lang="es" hreflang="es">Español</a>'
     : '<a class="lang" href="/" lang="en" hreflang="en">English</a>';
   const stage = read("film.html").replace(/{{([\w.]+)}}/g, (_, key) => {
+    if (key === "docsPath") return lang === "en" ? "/docs" : "/es/docs";
     if (key === "language") return language;
     return escape(key.startsWith("demo.") ? c.demo[key.slice(5)] : c[key]);
   });
@@ -124,7 +126,7 @@ ${stage}
     <h2>${c.start}</h2>
     <p>${c.setup}</p>
     <div class="actions">
-      <a href="${repo}#install">${c.guide}${icon("out")}</a>
+      <a href="${lang === "en" ? "/docs" : "/es/docs"}">${c.guide}${icon("next")}</a>
       <a href="${repo}">${c.source}${icon("out")}</a>
     </div>
   </div>
@@ -146,8 +148,9 @@ for (const file of readdirSync("src/screens")) {
 }
 writeFileSync("dist/index.html", page("en", "/"));
 writeFileSync("dist/es.html", page("es", "/es"));
+const urls = ["/", "/es", ...buildDocs(origin)];
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 writeFileSync(
   "dist/sitemap.xml",
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin}/</loc></url><url><loc>${origin}/es</loc></url></urlset>`,
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(path => `<url><loc>${origin}${path}</loc></url>`).join("")}</urlset>`,
 );

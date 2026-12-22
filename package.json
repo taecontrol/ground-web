@@ -9,6 +9,8 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
+    "marked": "18.4.4",
+    "negotiator": "1.1.0",
     "playwright": "1.66.1",
     "wrangler": "4.176.2"
   }
