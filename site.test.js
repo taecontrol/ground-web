@@ -28,9 +28,9 @@ async function visit(t, path, options) {
   return page;
 }
 
-for (const [lang, path, date] of [
-  ["en", "/", "Thursday"],
-  ["es", "/es", "jueves"],
+for (const [lang, path, answer] of [
+  ["en", "/", "one package"],
+  ["es", "/es", "un solo paquete"],
 ]) {
   test(
     lang + " keeps the decision, board and installation guide usable without JavaScript",
@@ -41,12 +41,14 @@ for (const [lang, path, date] of [
       });
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator("[rel=canonical]").getAttribute("href"), page.url());
-      assert.ok((await page.locator("#example").innerText()).includes(date));
+      assert.ok((await page.locator("#example").innerText()).toLowerCase().includes(answer));
+      assert.ok((await page.locator("h1").innerText()).includes("chats"));
+      assert.ok((await page.locator("#line").innerText()).includes("Codex"));
       assert.ok(await page.locator("#play").isHidden());
-      const sheet = await page.locator("#sheet").boundingBox();
+      const sheet = await page.locator("#threads").boundingBox();
       assert.ok(
         sheet.x >= 0 && sheet.x + sheet.width <= 320,
-        "The opening card fits without scripts",
+        "The chat messages fit without scripts",
       );
       await page.locator("label[for=board-view]").click();
       const img = page.locator("figure:visible img");
@@ -64,13 +66,35 @@ for (const [lang, path, date] of [
     },
   );
 
+  test(lang + " links the answer to the note and the final scene to the board", async (t) => {
+    const page = await visit(t, path, {
+      reducedMotion: "reduce",
+      viewport: { width: 390, height: 844 },
+    });
+    const play = page.locator("#play");
+    for (let i = 0; i < 3; i++) await play.click();
+    const citation = page.getByRole("link", { name: /Ground.*142|142.*Ground/ });
+    await citation.click();
+    assert.equal(new URL(page.url()).hash, "#example");
+    assert.ok(await page.locator("#card-view").isChecked());
+    await play.click();
+    await page.locator(".legend").click();
+    assert.ok(await page.locator("#board-view").isChecked());
+    const board = await page.locator("figure:visible figcaption").innerText();
+    assert.match(board, /Ana/);
+    assert.match(board, /Sol/);
+  });
+
   test(lang + " advances one scene per keypress with reduced motion", async (t) => {
     const page = await visit(t, path, { reducedMotion: "reduce" });
     for (const [width, height] of [
       [320, 568],
       [320, 680],
       [390, 844],
-      [540, 720],
+      [540, 640],
+      [700, 600],
+      [701, 600],
+      [1366, 768],
       [768, 720],
       [1440, 900],
     ]) {
@@ -83,15 +107,21 @@ for (const [lang, path, date] of [
       assert.ok(button.y + button.height <= height, "Playback starts within the viewport");
       await play.focus();
       for (let n = 0; n < 5; n++) {
-        const box = await page.locator(".s" + n).boundingBox();
+        const box = await page.locator(n < 2 ? "#threads" : ".s" + n).boundingBox();
         const c = await page.locator(".controls").boundingBox();
-        const title = await page.locator("h1").boundingBox();
+        const title = await page.locator("#line").boundingBox();
         assert.ok(
-          box.y >= title.y + title.height && box.y + box.height < c.y,
+          box.y >= title.y + title.height &&
+            box.y + box.height < c.y &&
+            box.x >= 0 &&
+            box.x + box.width <= width,
           lang + " " + width + " scene " + n + " fits between title and controls",
         );
         assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
-        if (n === 3) assert.ok((await page.locator("#description").textContent()).includes(date));
+        if (n === 3)
+          assert.ok(
+            (await page.locator("#description").textContent()).toLowerCase().includes(answer),
+          );
         await page.keyboard.press("Enter");
       }
     }
@@ -101,7 +131,7 @@ for (const [lang, path, date] of [
 test("play, pause, resume and replay the 20-second example", async (t) => {
   const page = await visit(t, "/", {});
   await page.clock.install();
-  const play = page.getByRole("button", { name: "Open the card" });
+  const play = page.getByRole("button", { name: "Watch the example" });
   await play.click();
   await page.clock.fastForward(5400);
   await page.getByRole("button", { name: "Pause" }).click();

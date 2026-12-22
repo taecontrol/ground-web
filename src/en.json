@@ -1,70 +1,92 @@
 {
-  "title": "Ground · Shared notes and a board for people and agents",
-  "summary": "Keep decisions in notes your agents can read and correct. See who is doing the work on the same board. Ground is open source and runs on your server.",
+  "title": "Ground · Decisions and tasks for teams and their agents",
+  "summary": "Ground keeps decisions and tasks together. Switch agents without repeating what you agreed on and see who’s working on what without chasing updates.",
   "language": "Language",
   "install": "Install",
-  "lead": "Your team and your agents",
-  "sub": "work from the same notes.",
-  "explore": "See the example",
-  "description": "Launch board. Ana is working on card #142, Launch the new site.",
-  "launch": "Launch",
+  "lead": "How many chats do you open",
+  "sub": "to find out where things stand?",
+  "introLine": "You and your agents save decisions in Ground. Switch from Claude to Codex without repeating yourself, and check the shared board to see who’s doing what.",
+  "explore": "See inside Ground",
+  "description": "Three chats about order 804. The warehouse sees two orders, Ana confirms one payment, and you’re still asking who’s handling it.",
+  "messages": [
+    ["Warehouse", "09:12", "I see two orders."],
+    ["Ana", "09:18", "They only paid once."],
+    ["You", "11:46", "Who’s handling this?"]
+  ],
+  "space": "Orders",
   "pending": "To do",
   "doing": "In progress",
   "done": "Done",
-  "announce": "Draft the launch post",
-  "check": "Check the links",
-  "card": "Launch the new site",
-  "friday": "Friday.",
-  "lia": "Your agent Lía saves the date in Ground.",
-  "past": "Friday",
-  "thursday": "Thursday.",
-  "why": "Support is available on Thursday.",
-  "sol": "Sol, your agent in another app, replies",
+  "announce": "Update the customer",
+  "check": "Verify the payment",
+  "card": "Ship order 804",
+  "cause": "Investigate duplicate",
+  "decision": "One package.",
+  "why": "One order, one payment.",
+  "author": "Lía wrote it. Ana confirmed it.",
+  "question": "How many packages do we send?",
+  "source": "Source on GitHub",
   "movie": {
-    "open": "Open the card",
+    "open": "Watch the example",
     "pause": "Pause",
     "resume": "Resume",
     "replay": "Replay",
     "next": "Next scene",
     "reset": "Back to the start",
     "scenes": [
-      ["You set a launch date.", "After the call, Lía records the Friday launch in Ground note #142."],
       [
-        "Ana moves the launch up.",
-        "Ana changes Friday to Thursday in the note because support is available on Thursday."
+        "One order shows up twice.",
+        "The warehouse is about to send two packages. In another chat, Ana says the customer only paid once.",
+        "Three chats about order 804. The warehouse sees two orders, Ana confirms one payment, and you’re still asking who’s handling it."
       ],
       [
-        "When do we launch?",
-        "You ask Sol, your agent in a different app, when the site goes live. Sol answers Thursday and cites note #142."
+        "You save the decision in Ground.",
+        "You ask Lía, your agent in Claude, to record the decision. Ana adds the reason.",
+        "Lía, your agent in Claude, records the decision to ship one package in note 142. Ana adds that there was one purchase and one payment."
       ],
       [
-        "Ana owns the launch.",
-        "The same note is a card on the board. Ana is in charge of the launch. It is in progress."
+        "You switch to Codex.",
+        "You ask Sol, your other agent. Sol answers and links to the note Ana edited.",
+        "How many packages do we send? Sol answers one package and cites Ground note 142."
+      ],
+      [
+        "Who’s handling it?",
+        "Ana handles shipping. Sol investigates the duplicate. Both tasks are on the board, so you can check without asking for updates.",
+        "In progress on the Orders board. Ana is shipping order 804 and Sol is investigating the duplicate."
       ]
-    ]
+    ],
+    "noteLink": "See note 142",
+    "boardLink": "See the board"
   },
-  "example": "You missed the meeting. When do we launch?",
-  "story": "Your agent Lía wrote down Friday. Ana changed it to Thursday so support could be there. When you ask Sol, your agent in another app, you get Thursday and a link to the note Ana edited.",
+  "example": "One order. Two entries. What do we ship?",
+  "story": "The warehouse sees two orders. You ask Lía, your agent in Claude, to record what you agreed with Ana. Days later, Sol, your agent in Codex, can look it up even though it missed the conversation.",
   "see": "Screenshots of the note and board",
-  "noteTab": "Why Thursday?",
+  "noteTab": "Why just one?",
   "boardTab": "Who’s doing what?",
-  "noteText": "Note #142 shows who wrote it, who edited it and why the date changed.",
-  "boardText": "Ana is working on the site. Lía has the announcement on her list. You can assign a card to a person or an agent.",
-  "noteAlt": "Ground note 142. Lía wrote it and Ana edited it. The launch moved to Thursday so support can answer questions.",
-  "boardAlt": "Ground's Launch board shows Ana working on the new site. Lía, an agent, is assigned the announcement.",
+  "noteText": "Ship one package. Ana added the reason to Lía’s note. The customer placed one order and paid once.",
+  "boardText": "Two cards are in progress. Ana is shipping order 804. Sol, an agent, is investigating why the order appeared twice.",
+  "noteAlt": "Ground note 142, Ship order 804. The customer placed one order and paid once. Send one package.",
+  "boardAlt": "The Orders board shows Ana and Sol working on shipping and investigating the duplicate.",
   "zoom": "Open full-size screenshot",
-  "follow": "Where did we agree on that?",
-  "after": "Keep the conversation in chat. Ask your agent to write down the decision and the reason in Ground. Attach the transcript to the note so a teammate can check the exact words.",
-  "team": "How did we fix it last time?",
-  "handoff": "On Monday, support figures out why orders appear twice. Their agent saves the fix on the card. On Friday it happens again. The person on duty asks a different agent to find the steps in Ground.",
+  "follow": "What if it happens again?",
+  "after": "When Sol finds the cause, ask it to record the fix on its card. Next time, whoever is on duty can ask their own agent to look up the steps.",
+  "team": "How do I check on my agents?",
+  "handoff": "Open Work to see your assignments and those of your agents across Spaces. Pick an agent to see what it has in progress and what’s still on its list.",
   "setup": "Run Ground on your server.",
   "intro": "Ground is open source under the Apache 2.0 license. Use Docker Compose to start Ground and its Postgres database together.",
   "guide": "Installation guide",
-  "source": "Source on GitHub",
   "faq": [
     [
+      "Does Ground read my chats?",
+      "No. You or a connected agent write the decisions you want to keep. You can attach a transcript to a note so others can check the original conversation."
+    ],
+    [
       "How does a note get on the board?",
-      "Open the note, turn it into a card and assign it. Each Space has its own board. A publishing team could name its columns Idea, Draft and Scheduled."
+      "Open the note, turn it into a card and assign it. Each Space has its own board and the team chooses the columns."
+    ],
+    [
+      "Does assigning a card start an agent?",
+      "Assignment tells the team who is responsible. Ask the agent to start in its own app, or configure it to check Ground for work."
     ],
     [
       "How do I connect an agent?",
@@ -79,5 +101,6 @@
       "The server operator approves the first setup request in the console. Then you create a passkey in your browser. You need HTTPS outside localhost."
     ]
   ],
-  "home": "Back to top"
+  "home": "Back to top",
+  "noteRef": "Ground note 142"
 }

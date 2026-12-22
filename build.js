@@ -12,6 +12,17 @@ function page(lang, path) {
   const url = origin + path;
   const words = {
     ...c,
+    threads: c.messages
+      .map(
+        ([name, stamp, text], i) => `
+      <g class="message" transform="translate(${(i - 1) * 393} ${[20, -38, 35][i]}) rotate(-7)">
+        <use href="#chat"/>
+        <text x="-119" y="-48" font-size="21" font-weight="560">${escape(name)}</text>
+        <text x="158" y="-49" text-anchor="end" font-size="17" class="mono">${stamp}</text>
+        <text x="-157" y="26" font-size="29" font-weight="530" letter-spacing="-.65">${escape(text)}</text>
+      </g>`,
+      )
+      .join(""),
     open: c.movie.open,
     currentEn: lang === "en" ? 'aria-current="page"' : "",
     currentEs: lang === "es" ? 'aria-current="page"' : "",

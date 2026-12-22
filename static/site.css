@@ -28,9 +28,10 @@ body {
   margin: 0;
 }
 .film {
-  height: 100svh;
-  min-height: 620px;
-  max-height: 1100px;
+  height: clamp(568px, 100svh, 1100px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: 0 var(--margin);
   overflow: hidden;
   position: relative;
   isolation: isolate;
@@ -40,10 +41,6 @@ body {
   color: var(--deep);
 }
 header {
-  position: absolute;
-  top: 0;
-  left: var(--margin);
-  right: var(--margin);
   height: 83px;
   display: flex;
   align-items: center;
@@ -64,7 +61,7 @@ header {
   width: 32px;
   height: 32px;
 }
-.film a {
+.film :where(header, .player) a {
   color: var(--sky);
   text-decoration: none;
   display: flex;
@@ -83,93 +80,89 @@ a:hover {
   outline-offset: 4px;
   border-radius: 6px;
 }
-.headline {
-  position: absolute;
+
+.script {
+  position: relative;
+  padding-top: clamp(22px, 4svh, 56px);
   z-index: 1;
-  top: 113px;
-  left: var(--margin);
-  right: var(--margin);
-  line-height: 0.98;
+  pointer-events: none;
+}
+.headline {
+  margin: 0;
+  font-size: clamp(36px, min(5.7vw, 9.3svh), 94px);
+  line-height: 1.01;
   font-weight: 510;
   letter-spacing: -0.04em;
-  font-size: clamp(56px, 6vw, 90px);
-  margin: 0;
-  pointer-events: none;
-  color: white;
+  text-wrap: balance;
 }
 .headline span {
   display: block;
 }
-.headline .sub {
+.sub {
   color: #dbeaff;
 }
-.live .headline {
-  font-size: clamp(46px, 5.4vw, 77px);
-  top: 118px;
-  max-width: 1100px;
+#line {
+  color: var(--sky);
+  line-height: 1.32;
+  font-size: clamp(18px, min(1.8vw, 3svh), 28px);
+  margin-top: clamp(14px, 2.4svh, 30px);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.visual {
+  position: relative;
+  container-type: size;
+  margin-inline: calc(-1 * var(--margin));
 }
 #board {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
-.film[data-scene="0"] #sheet {
-  cursor: pointer;
+.visual {
+  mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
 }
-.film[data-scene="0"] #board {
-  mask-image: linear-gradient(to bottom, transparent 17%, #0004 28%, black 36%);
+#citation:focus-visible rect {
+  stroke: var(--ocean);
+  stroke-width: 3px;
 }
-#world text {
-  font-family: Outfit, sans-serif;
-  pointer-events: none;
+#citation:focus text {
+  opacity: 1 !important;
 }
-.mono,
-#world text.mono {
+#citation:hover text {
+  fill: var(--deep);
+}
+.mono {
   font-family: Spline, monospace;
 }
-#world .micro {
-  font-size: 15px;
-  font-weight: 560;
-  letter-spacing: 0.015em;
+.card-title {
+  font-size: 29px;
+  font-weight: 540;
+  letter-spacing: -0.7px;
 }
-#world .card-title {
-  font-size: 33px;
-  font-weight: 570;
-  letter-spacing: -1px;
+.date {
+  font-size: 39px;
+  font-weight: 580;
+  letter-spacing: -1.2px;
 }
-#world .date {
-  font-size: 44px;
-  font-weight: 590;
-  letter-spacing: -1.4px;
+.deck-label {
+  font-size: 30px;
+  font-weight: 520;
+  letter-spacing: -0.5px;
 }
-#world .deck-label {
-  font-size: 32px;
-  font-weight: 490;
-  letter-spacing: -0.6px;
-}
-#world .s {
+.s {
   display: none;
 }
-.film[data-scene="0"] #world .s0,
-.film[data-scene="1"] #world .s1,
-.film[data-scene="2"] #world .s2,
-.film[data-scene="3"] #world .s3,
-.film[data-scene="4"] #world .s4 {
+.film[data-scene="2"] .s2,
+.film[data-scene="3"] .s3,
+.film[data-scene="4"] .s4 {
   display: inline;
 }
-.film[data-scene="1"] #stage,
-.film[data-scene="2"] #stage,
-.film[data-scene="3"] #stage {
-  opacity: 0.34;
-}
 .player {
-  position: absolute;
-  z-index: 3;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 0 var(--margin);
+  position: relative;
+  z-index: 1;
   background: var(--ocean);
 }
 .controls {
@@ -235,9 +228,6 @@ button:active {
   font-size: 17px;
   font-weight: 480;
 }
-.legend span {
-  color: #c7daff;
-}
 .sr {
   position: absolute;
   clip-path: inset(50%);
@@ -246,70 +236,54 @@ button:active {
   overflow: hidden;
   white-space: nowrap;
 }
-@media (max-width: 900px) {
+
+@media (max-width: 950px) {
   header {
     height: 66px;
-  }
-  .headline {
-    top: 88px;
-    font-size: clamp(41px, 6.2vw, 57px);
-  }
-  .live .headline {
-    top: 91px;
-    font-size: clamp(38px, 5.6vw, 52px);
-  }
-  .controls {
-    height: 69px;
-    gap: 15px;
-  }
-  .legend {
-    font-size: 15px;
   }
   .brand {
     font-size: 25px;
   }
-  .brand svg {
-    width: 27px;
+  .controls {
+    height: 70px;
+    gap: 16px;
   }
 }
-@media (max-width: 540px) {
-  :root {
-    --margin: 22px;
-  }
-  header {
-    height: 66px;
+@media (max-width: 700px) {
+  .film {
+    height: clamp(640px, 100svh, 990px);
   }
   .headline {
-    top: 95px;
-    font-size: clamp(39px, 10.5vw, 54px);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    max-width: 420px;
+    font-size: clamp(32px, min(8.55vw, 5.5svh), 50px);
+    line-height: 1.04;
   }
   .headline span {
     display: inline;
   }
-  .micro {
-    font-size: 17px !important;
+  .script {
+    padding-top: clamp(18px, 3.2svh, 34px);
   }
-  .live .headline {
-    top: 101px;
-    font-size: clamp(38px, 10vw, 53px);
-    line-height: 1.04;
+  #line {
+    font-size: clamp(16px, 4.5vw, 21px);
+    line-height: 1.29;
+    margin-top: 14px;
   }
   .controls {
-    height: 109px;
+    height: 98px;
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-rows: 24px 44px;
-    gap: 8px 12px;
+    gap: 7px 10px;
     align-content: center;
   }
-  .legend {
+  .film .legend {
     grid-column: 1;
     grid-row: 1;
     margin: 0;
+    padding: 0;
+    justify-self: start;
     font-size: 14px;
+    gap: 5px;
   }
   .timer {
     grid-column: 2;
@@ -319,7 +293,7 @@ button:active {
   }
   .track {
     width: 100%;
-    max-width: 83px;
+    max-width: 79px;
     justify-self: end;
     grid-column: 2;
     grid-row: 2;
@@ -329,24 +303,49 @@ button:active {
     grid-row: 2;
     justify-self: start;
     height: 44px;
-    padding: 0 15px;
+    padding: 0 14px;
     font-size: 15px;
   }
-  .brand {
-    font-size: 25px;
+  .film:has(#play[hidden]) .controls {
+    display: flex;
   }
-  a {
+  .film:has(#play[hidden]) #board {
+    width: min(245%, 272cqh);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .film:has(#play[hidden]) .message:nth-child(1) {
+    transform: translate(-34px, -134px) rotate(-5deg) scale(0.82);
+  }
+  .film:has(#play[hidden]) .message:nth-child(2) {
+    transform: translate(34px, 0) rotate(-5deg) scale(0.82);
+  }
+  .film:has(#play[hidden]) .message:nth-child(3) {
+    transform: translate(-34px, 134px) rotate(-5deg) scale(0.82);
+  }
+}
+@media (max-width: 700px) and (max-height: 690px) {
+  .film {
+    height: max(568px, 100svh);
+  }
+  header {
+    height: 56px;
+  }
+  .headline {
+    font-size: clamp(26px, 7.8vw, 34px);
+  }
+  #line {
     font-size: 15px;
+    line-height: 1.22;
+    margin-top: 10px;
+  }
+  .script {
+    padding-top: 15px;
+  }
+  .controls {
+    height: 88px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *:before,
-  *:after {
-    transition: none !important;
-  }
-}
-
 .languages {
   display: flex;
   gap: 3px;
@@ -358,7 +357,7 @@ button:active {
 .languages svg {
   margin-right: 4px;
 }
-.languages a {
+.film .languages a {
   color: white;
   background: none;
   font:
@@ -369,10 +368,10 @@ button:active {
   border-radius: 10px;
 }
 .languages a:hover,
-.languages a[aria-current="page"] {
+.film .languages a[aria-current="page"] {
   background: #1536c7;
 }
-.languages a[aria-current="page"] {
+.film .languages a[aria-current="page"] {
   font-weight: 620;
 }
 @media (max-width: 660px) {
@@ -386,7 +385,7 @@ button:active {
   .languages svg {
     display: none;
   }
-  .languages a {
+  .film .languages a {
     font-size: 14px;
     padding: 0 8px;
     height: 44px;
@@ -410,7 +409,7 @@ button:active {
   .languages {
     margin-right: 7px;
   }
-  .languages a {
+  .film .languages a {
     padding: 0 6px;
   }
   .brand {
@@ -423,88 +422,22 @@ button:active {
     display: none;
   }
 }
-@media (min-width: 541px) and (max-width: 665px) {
-  .controls {
-    gap: 9px;
-  }
-  .legend {
-    font-size: 13px;
-  }
-  .controls button {
-    padding: 0 12px;
-  }
-  .track {
-    width: 60px;
-  }
-  .timer {
-    font-size: 11px;
-  }
-}
-@media (max-width: 360px) {
-  .headline {
-    font-size: 35px;
-  }
-  .live .headline {
-    font-size: 34px;
-  }
-}
+
 [hidden],
 .controls:has([hidden]) .track,
 .controls:has([hidden]) .timer {
   display: none;
 }
-.film .legend {
-  padding: 0;
-  min-height: 42px;
-}
-.film .languages a:hover {
-  text-decoration: none;
-}
 .film .languages a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.film:has(#play[hidden]) #sheet {
-  cursor: default;
+.film .languages a:hover {
+  background: #1536c7;
 }
-.film:not([data-scene="0"]) #board {
-  mask-image: linear-gradient(to bottom, transparent 9%, #000 30%);
-}
-@media (max-width: 540px) {
-  .film .legend {
-    font-size: 14px;
-    gap: 5px;
-  }
-  .film .legend svg {
-    width: 14px;
-  }
-  .film {
-    min-height: clamp(568px, 128vw, 660px);
-  }
-  .headline {
-    font-size: clamp(34px, 9.5vw, 48px);
-  }
-  .live .headline {
-    font-size: clamp(32px, 9vw, 45px);
-  }
-  .film .languages a {
-    font-size: 14px;
-  }
-  .film:has(#play[hidden]) .controls {
-    display: flex;
-  }
-}
-@media (min-width: 541px) and (max-height: 740px) {
-  .film .headline {
-    top: 90px;
-    font-size: clamp(38px, 6vw, 62px);
-  }
-  .film header {
-    height: 70px;
-  }
-  .controls {
-    height: 72px;
-  }
+.film .legend:hover,
+.film header > a:hover {
+  text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
   .track,
@@ -780,43 +713,5 @@ footer a:first-child {
 @media (max-width: 360px) {
   .wrap {
     width: calc(100% - 30px);
-  }
-  .film .legend {
-    min-height: 24px;
-  }
-}
-.film header a:hover,
-.film .legend:hover {
-  text-decoration: underline;
-}
-@media (max-width: 540px) {
-  .film .legend {
-    min-height: 24px;
-    justify-self: start;
-  }
-  .film .languages a {
-    padding-inline: 7px;
-  }
-  .film header > a {
-    font-size: 14px;
-  }
-}
-@media (max-width: 360px) {
-  .film .languages a {
-    padding-inline: 5px;
-  }
-}
-@media (max-width: 540px) {
-  .film:has(#play[hidden]) #world {
-    transform: matrix(2.14, -0.45, 1.05, 1.67, 600, 550);
-  }
-}
-@media (max-width: 540px) and (max-height: 660px) {
-  .film .headline {
-    top: 80px;
-    font-size: clamp(30px, 8.75vw, 39px);
-  }
-  .controls {
-    height: 96px;
   }
 }

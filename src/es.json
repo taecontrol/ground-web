@@ -1,27 +1,33 @@
 {
-  "title": "Ground · Notas y tablero para personas y agentes",
-  "summary": "Guarda las decisiones en notas que tus agentes pueden leer y corregir. Mira en el tablero quién se encarga de cada tarea. Ground es de código abierto y se instala en tu servidor.",
+  "title": "Ground · Decisiones y tareas para equipos y sus agentes",
+  "summary": "Ground guarda las decisiones junto a las tareas. Cambia de agente sin repetir lo que acordaron y consulta el tablero para saber quién se encarga de cada cosa.",
   "language": "Idioma",
   "install": "Instalar",
-  "lead": "Tu equipo y tus agentes",
-  "sub": "trabajan con las mismas notas.",
-  "explore": "Ver el ejemplo",
-  "description": "Tablero de Lanzamiento. Ana trabaja en la tarjeta 142, Publicar la nueva web.",
-  "launch": "Lanzamiento",
+  "lead": "¿Cuántos chats tienes que abrir",
+  "sub": "para saber en qué quedó todo?",
+  "introLine": "Tú y tus agentes guardan las decisiones en Ground. Puedes pasar de Claude a Codex sin volver a explicarlas y ver en el tablero quién se encarga de cada tarea.",
+  "explore": "Ver Ground por dentro",
+  "description": "Tres chats sobre el pedido 804. Almacén ve dos pedidos, Ana confirma un pago y tú sigues preguntando quién se encarga.",
+  "messages": [
+    ["Almacén", "09:12", "Me salen dos pedidos."],
+    ["Ana", "09:18", "Solo hay un pago."],
+    ["Tú", "11:46", "¿Quién se encarga?"]
+  ],
+  "space": "Pedidos",
   "pending": "Pendiente",
   "doing": "En curso",
   "done": "Terminado",
-  "announce": "Preparar el anuncio",
-  "check": "Revisar los enlaces",
-  "card": "Publicar la nueva web",
-  "friday": "El viernes.",
-  "lia": "Lía, tu agente, guarda la fecha en Ground.",
-  "past": "viernes",
-  "thursday": "El jueves.",
-  "why": "El jueves hay soporte.",
-  "sol": "Sol, tu agente en otra app, responde",
+  "announce": "Avisar al cliente",
+  "check": "Verificar el pago",
+  "card": "Enviar el pedido 804",
+  "cause": "Investigar el duplicado",
+  "decision": "Un solo paquete.",
+  "why": "Una compra, un pago.",
+  "author": "Lía lo anotó. Ana lo confirmó.",
+  "question": "¿Cuántos paquetes enviamos?",
+  "source": "Código en GitHub",
   "movie": {
-    "open": "Entrar en la tarjeta",
+    "open": "Ver cómo funciona",
     "pause": "Pausar",
     "resume": "Continuar",
     "replay": "Volver a ver",
@@ -29,45 +35,58 @@
     "reset": "Volver al inicio",
     "scenes": [
       [
-        "Acuerdan una fecha.",
-        "Después de la llamada, Lía guarda el viernes como fecha de publicación en la nota 142."
+        "Un pedido aparece dos veces.",
+        "Almacén va a enviar dos paquetes. Ana ya aclaró en otro chat que solo hay un pago.",
+        "Tres chats sobre el pedido 804. Almacén ve dos pedidos, Ana confirma un pago y tú sigues preguntando quién se encarga."
       ],
       [
-        "Ana adelanta la fecha.",
-        "Ana cambia el viernes por el jueves en la nota porque ese día hay soporte."
+        "La decisión queda en Ground.",
+        "Le pides a Lía, tu agente en Claude, que anote lo que acordaron. Ana añade el motivo.",
+        "Lía, tu agente en Claude, escribe en la nota 142 que hay que enviar un solo paquete. Ana añade que hubo una sola compra y un pago."
       ],
       [
-        "¿Cuándo publicamos?",
-        "Le preguntas a Sol, tu agente en otra aplicación, cuándo publicamos. Sol responde que el jueves y cita la nota 142."
+        "Cambias a Codex.",
+        "Le preguntas a Sol, tu otro agente. Te responde con la nota que editó Ana.",
+        "¿Cuántos paquetes enviamos? Sol responde que un solo paquete y cita la nota 142 de Ground."
       ],
       [
-        "Ana se encarga de la web.",
-        "La misma nota aparece en el tablero como una tarjeta en curso a cargo de Ana."
+        "¿Quién se encarga?",
+        "Ana prepara el envío y Sol investiga el duplicado. En el tablero ves ambas tareas sin pedirles un informe.",
+        "En curso en el tablero de Pedidos. Ana envía el pedido 804 y Sol investiga el duplicado."
       ]
-    ]
+    ],
+    "noteLink": "Ver la nota 142",
+    "boardLink": "Ver el tablero"
   },
-  "example": "Te perdiste la reunión. ¿Cuándo publicamos?",
-  "story": "Lía, tu agente, anotó que publicaban el viernes. Ana lo cambió al jueves para que hubiera soporte. Cuando le preguntas a Sol, tu agente en otra aplicación, te responde «el jueves» y cita la nota que corrigió Ana.",
+  "example": "Un pedido aparece dos veces. ¿Qué enviamos?",
+  "story": "Almacén ve dos pedidos. Le pides a Lía, tu agente en Claude, que anote en Ground lo que acordaron con Ana. Días después, Sol, tu agente en Codex, puede consultar la misma nota aunque no haya participado en la conversación.",
   "see": "Capturas de la nota y el tablero",
-  "noteTab": "¿Por qué el jueves?",
+  "noteTab": "¿Por qué solo uno?",
   "boardTab": "¿Quién hace qué?",
-  "noteText": "La nota 142 muestra quién la escribió, quién la corrigió y por qué cambió la fecha.",
-  "boardText": "Ana está publicando la web. Lía tiene pendiente el anuncio. Puedes asignar tareas a personas y agentes.",
-  "noteAlt": "Nota 142 de Ground. La escribió Lía y la editó Ana. Adelantaron la publicación al jueves para que soporte pueda responder preguntas.",
-  "boardAlt": "El tablero de Lanzamiento muestra que Ana está trabajando en la nueva web. Lía, un agente, tiene asignado el anuncio.",
+  "noteText": "Un solo paquete. Ana añadió a la nota de Lía que el cliente hizo una sola compra y pagó una vez.",
+  "boardText": "Hay dos tarjetas en curso. Ana se encarga de enviar el pedido 804. Sol, un agente, investiga por qué aparece dos veces.",
+  "noteAlt": "Nota 142 de Ground, Enviar el pedido 804. El cliente hizo una compra y pagó una vez. Enviar un solo paquete.",
+  "boardAlt": "En el tablero de Pedidos, Ana tiene el envío en curso y Sol investiga el duplicado.",
   "zoom": "Abrir captura a tamaño completo",
-  "follow": "¿Dónde acordamos eso?",
-  "after": "La conversación sigue en el chat. Pídele a tu agente que deje en Ground la decisión y el motivo. Si alguien necesita las palabras exactas, puede abrir la transcripción que adjuntaste a la nota.",
-  "team": "¿Cómo lo resolvimos la última vez?",
-  "handoff": "El lunes, soporte descubre por qué los pedidos aparecen dos veces. Su agente guarda la solución en la tarjeta. El viernes vuelve a pasar. La persona de guardia le pide a otro agente que busque los pasos en Ground.",
+  "follow": "¿Y si vuelve a pasar?",
+  "after": "Cuando Sol encuentre la causa, pídele que deje la solución en su tarjeta. La próxima vez, quien esté de guardia podrá pedirle a su propio agente que busque los pasos.",
+  "team": "¿Cómo van mis agentes?",
+  "handoff": "Abre Trabajo para ver tus tareas y las de tus agentes en distintos espacios. Elige un agente para consultar qué tiene en curso y qué le queda pendiente.",
   "setup": "Instala Ground en tu servidor.",
   "intro": "Ground es de código abierto y tiene licencia Apache 2.0. Con Docker Compose puedes iniciar Ground y su base de datos Postgres en tu servidor.",
   "guide": "Guía de instalación en inglés",
-  "source": "Código en GitHub",
   "faq": [
     [
+      "¿Ground lee mis chats?",
+      "No. Tú o un agente conectado escriben las decisiones que quieren conservar. Puedes adjuntar una transcripción a la nota para que otros consulten la conversación original."
+    ],
+    [
       "¿Cómo paso de una nota al tablero?",
-      "Abre la nota, conviértela en tarjeta y elige quién se encarga. Cada espacio tiene su propio tablero. Un equipo de contenido puede llamar a sus columnas Idea, Borrador y Programado."
+      "Abre la nota, conviértela en tarjeta y elige quién se encarga. Cada espacio tiene su propio tablero y el equipo elige las columnas."
+    ],
+    [
+      "¿El agente empieza al asignarle una tarjeta?",
+      "La asignación indica quién se encarga. Pídele al agente que empiece en su aplicación o configúralo para que consulte sus tareas en Ground."
     ],
     [
       "¿Cómo conecto un agente?",
@@ -82,5 +101,6 @@
       "Quien administra el servidor aprueba la primera solicitud de configuración desde la consola. Después creas una llave de acceso en el navegador. Fuera de localhost necesitas HTTPS."
     ]
   ],
-  "home": "Volver arriba"
+  "home": "Volver arriba",
+  "noteRef": "Nota 142 de Ground"
 }
