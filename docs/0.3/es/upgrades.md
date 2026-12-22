@@ -2,6 +2,12 @@
 
 Conserva juntos la base de datos, los archivos y la clave de aplicación cuando traslades o actualices una comunidad.
 
+## Antes de iniciar Ground 0.3.0 {#search}
+
+Revisa `SEMANTIC_SEARCH_ENABLED` en `.env` antes de actualizar. La búsqueda por significado viene desactivada. Si ya tienes el valor `true` y un proveedor configurado, Ground puede empezar a enviarle los títulos y el texto de las notas existentes y nuevas de todos los Espacios, incluso los de solo miembros. El proveedor también puede recibir las consultas de las personas mientras escriben y las de los agentes.
+
+Para posponer el envío, establece `SEMANTIC_SEARCH_ENABLED=false` antes de iniciar la nueva versión. La búsqueda por palabras sigue funcionando. Avisa a los miembros antes de [activar la búsqueda por significado](configuration.md).
+
 ## Crear una copia {#backup}
 
 Anota la revisión de Git en uso y acuerda una pausa del servicio. Con Compose por defecto, detén Ground y deja Postgres activo. Usa una carpeta privada nueva para cada copia.
@@ -23,12 +29,14 @@ Usa una instalación aislada con la revisión anotada y volúmenes vacíos. Inic
 
 ## Aplicar una actualización {#upgrade}
 
-Lee las notas de la revisión elegida y compara su archivo Compose y opciones de entorno. Tras probar el cambio en una copia, cambia a esa revisión en la carpeta original y vuelve a compilar.
+Lee las [notas de la versión 0.3.0](https://github.com/taecontrol/ground/releases/tag/v0.3.0) y compara el archivo Compose y las opciones de entorno. Prueba la actualización en una copia aislada. Luego ejecuta estos comandos en la carpeta original del proyecto y conserva tu `APP_KEY`.
 
 ```sh
+git fetch --tags
+git switch --detach v0.3.0
 docker compose up --build -d
 docker compose ps
 docker compose logs --tail=80 ground
 ```
 
-Comprueba el inicio de sesión, una nota guardada, un adjunto y una lectura del agente. Las migraciones se aplican al arrancar. Si el código anterior no admite el esquema migrado, recupera la revisión y la copia correspondientes. Restaurar una copia descarta los cambios posteriores.
+Ground aplica la migración del índice de búsqueda al arrancar. Comprueba el inicio de sesión, una nota guardada, un adjunto y una lectura del agente. Si el código anterior no admite el esquema migrado, recupera la revisión y la copia correspondientes. Restaurar una copia descarta los cambios posteriores.
