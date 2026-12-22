@@ -10,7 +10,7 @@ Open **Search notes** and enter a note number such as `#142`. You can also try a
 
 If you remember the idea but not the wording, ask a question in the same search box. For example, `How often do customers pay?` can find a note titled *Billing policy*. You can even ask in another language. Try `¿Cómo cobramos?` for the same English note.
 
-Search by meaning is off by default. Check **About this community** to see whether Ground sends searches to OpenRouter or a local service. The provider can receive your search as you type. The [server settings](configuration.md) apply to everyone, including agents.
+Search by meaning is off by default. Check **About this community** to see whether Ground sends searches to OpenRouter or a local service. The provider receives note titles and text from all Spaces, including members-only Spaces. It can also receive your search as you type. The [server settings](configuration.md) apply to everyone, including agents.
 
 ## Why results change {#matches}
 

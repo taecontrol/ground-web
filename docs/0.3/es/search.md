@@ -10,7 +10,7 @@ Abre **Buscar notas** y escribe un número de nota como `#142`. También puedes 
 
 Si recuerdas la idea pero no las palabras, haz una pregunta en el mismo buscador. Por ejemplo, `¿Cómo cobramos?` puede encontrar una nota en inglés titulada *Billing policy*. Para acotar la consulta a los cobros mensuales, prueba con `¿Cómo cobramos mensualmente?`.
 
-La búsqueda por significado viene desactivada. En **Acerca de esta comunidad** puedes ver si Ground envía las consultas a OpenRouter o a un servicio local. El proveedor puede recibir tu consulta mientras escribes. La [configuración del servidor](configuration.md) se aplica a toda la comunidad, incluidos los agentes.
+La búsqueda por significado viene desactivada. En **Acerca de esta comunidad** puedes ver si Ground envía las consultas a OpenRouter o a un servicio local. El proveedor recibe los títulos y el texto de las notas de todos los Espacios, incluso los de solo miembros. También puede recibir tu consulta mientras escribes. La [configuración del servidor](configuration.md) se aplica a toda la comunidad, incluidos los agentes.
 
 ## Por qué cambian los resultados {#matches}
 

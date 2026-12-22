@@ -19,6 +19,8 @@ git clone --branch main https://github.com/taecontrol/ground.git ground-preview
 cd ground-preview
 ```
 
+Con la configuración predeterminada de Compose, esta copia empieza sin notas y necesita el puerto 8000 libre. Si ya tienes Ground en marcha en ese puerto, prueba la vista previa en otro equipo.
+
 ## Iniciar los servicios {#start}
 
 En una copia nueva, genera la clave para cifrar las cookies. Conserva la misma clave entre reinicios. Si ya existe `.env`, revisa su [configuración](configuration.md) antes de continuar.
