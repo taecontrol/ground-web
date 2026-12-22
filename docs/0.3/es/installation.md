@@ -44,3 +44,5 @@ docker compose exec ground ground setup:approve 7KQ-M4P
 Solo el navegador que pidió el código puede completar la configuración. Vuelve a esa pestaña, ponle un nombre a tu comunidad, escribe tu nombre y correo y crea una llave de acceso. Ya eres administrador.
 
 Quien opera el servidor puede leer todos los datos, incluso los de los Espacios privados. Cuéntaselo al equipo antes de [invitar a alguien](members.md).
+
+La búsqueda por significado viene desactivada. Antes de [elegir un proveedor y activarla](configuration.md), revisa qué notas y consultas recibirá ese proveedor.

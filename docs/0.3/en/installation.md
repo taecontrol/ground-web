@@ -44,3 +44,5 @@ docker compose exec ground ground setup:approve 7KQ-M4P
 Only the browser that requested the code can finish setup. Return to that tab, name your community, enter your name and email, and create a passkey. You are the first admin.
 
 The operator can read all stored data, including private Spaces. Share that with your team before you [invite anyone](members.md).
+
+Search by meaning is off by default. Before you [choose a provider and enable it](configuration.md), review which notes and queries that provider will receive.
