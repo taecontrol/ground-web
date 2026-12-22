@@ -10,7 +10,7 @@ Edit the two language files in `src` together. Run `npx playwright install chrom
 
 ## Documentation
 
-Open `/docs` or `/es/docs` to start with the current release. Each link after the redirect includes the manual edition. Patch releases share an edition. Keep earlier editions in `edition.js` and put the current one first.
+Open `/docs` or `/es/docs` to start with the current release. Each link after the redirect includes the manual edition. Patch releases share an edition. Keep earlier editions in `edition.js` and put the current release first. A `null` entry after it publishes a preview of Ground's `main` branch. When the beta ships, update the installation commands to use its tag, replace `null` with the release number and move that edition first.
 
 Edit the matching articles under `docs/<edition>/en` and `docs/<edition>/es`. Each Markdown file starts with one plain title and one introductory paragraph. Give every second-level heading a stable ID, such as `## Trusted proxy {#trusted-proxy}`. Keep the same IDs in the same order in both languages. Link to another article with a relative filename like `configuration.md`. Add new articles to the navigation in `docs.js`.
 

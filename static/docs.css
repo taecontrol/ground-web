@@ -39,6 +39,7 @@ kbd { font: 500 .69rem var(--mono); margin-left: auto; background: #ffffff22; bo
 .mobile-menu { display: none; }
 .hero { overflow: hidden; }
 .banner { padding-block: 1.8rem 2.85rem; position: relative; isolation: isolate; }
+.preview { margin-bottom: .8rem; color: #e2eaff; font-weight: 500; }
 .water { position: absolute; z-index: -1; width: clamp(280px,24vw,350px); right: 9%; bottom: -82px; filter: brightness(0) invert(); opacity: .09; pointer-events: none; }
 h1 { font-size: clamp(3.5rem,6.6vw,5.75rem); letter-spacing: -.04em; text-wrap: balance; line-height: 1.02; font-weight: 560; max-width: 85%; overflow-wrap: anywhere; }
 #intro { margin-top: .94rem; font-size: clamp(19px,1.7vw,25px); line-height: 1.32; color: #e2eaff; max-width: min(61%,650px); text-wrap: pretty; }
@@ -55,7 +56,7 @@ summary::-webkit-details-marker { display: none; }
 summary .chevron { width: .92rem; height: .92rem; transition: rotate .18s ease; }
 details[open] > summary .chevron { rotate: 90deg; }
 .chapter-nav a { display: block; padding: .55rem .65rem; color: var(--soft); font-size: .93rem; text-decoration: none; border-radius: .4rem; }
-.chapter-nav a[aria-current="page"] { background: #e6edff; color: var(--ocean); font-weight: 600; }
+.chapter-nav a[aria-current] { background: #e6edff; color: var(--ocean); font-weight: 600; }
 .chapter-nav li:first-child { margin-top: .25rem; }
 article { min-width: 0; width: 100%; max-width: 48rem; margin-inline: auto; padding: 2.55rem 0 4rem; }
 article section { margin-top: 2.18rem; scroll-margin-top: 1.2rem; }

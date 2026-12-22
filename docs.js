@@ -11,12 +11,14 @@ const groups = [
 ];
 const ui = {
   en: {
+    preview: "Preview", branch: "Branch", edition: "Edition",
     docs: "Documentation", skip: "Skip to article", menu: "Guides", contents: "On this page",
     search: "Search documentation", clear: "Clear", close: "Close search", empty: "No results", again: "Try another search",
     copy: "Copy", copied: "Copied", failed: "Select and copy the command", next: "Next",
     language: "Español", other: "es",
   },
   es: {
+    preview: "Vista previa", branch: "Rama", edition: "Edición",
     docs: "Documentación", skip: "Ir al artículo", menu: "Guías", contents: "En esta página",
     search: "Buscar documentación", clear: "Borrar", close: "Cerrar búsqueda", empty: "Sin resultados", again: "Probar otra búsqueda",
     copy: "Copiar", copied: "Copiado", failed: "Selecciona y copia el comando", next: "Siguiente",
@@ -27,6 +29,7 @@ const icons = readFileSync("src/docs-icons.svg", "utf8");
 const icon = name => `<svg class="icon ${name}" aria-hidden="true"><use href="#${name}"/></svg>`;
 const home = lang => lang === "es" ? "/es" : "";
 const base = (lang, edition) => `${home(lang)}/docs/${edition}/`;
+const editionName = (lang, edition) => `${edition} · ${releases[edition] ? "Beta" : ui[lang].preview}`;
 const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
 // Search the text people read, without Markdown syntax or link destinations.
@@ -54,14 +57,18 @@ function readGuide(lang, slug, origin, edition) {
   });
   if (!heading.startsWith("# ") || extra.length || !intro || !sections.length || new Set(sections.map(s => s.id)).size !== sections.length)
     throw new Error(`Invalid article or duplicate sections in ${file}`);
+  const notice = releases[edition] ? "" : `Ground ${editionName(lang, edition)} · ${ui[lang].branch} main`;
   const raw = source.replace(/ \{#[a-z0-9-]+\}$/gm, "")
+    .replace(heading, () => notice ? `${heading}\n\n> ${notice}` : heading)
     .replace(/!\[([^\]]+)\]\((\/[^)]+)\)/g, `[$1](${origin}$2)`);
-  return {slug, title, intro, sections, raw};
+  return {slug, title, intro, sections, raw, notice};
 }
 
 function page(lang, guides, guide, origin, edition) {
   const c = ui[lang];
-  const {title, intro, sections, slug} = guide;
+  const {title, intro, sections, slug, notice} = guide;
+  const version = releases[edition] ? `${releases[edition]} Beta` : editionName(lang, edition);
+  const versions = editions.map(id => `<li><a href="${base(lang, id)}${slug}"${id === edition ? ' aria-current="true"' : ""}>${editionName(lang, id)}</a></li>`).join("");
   const path = base(lang, edition) + slug;
   const other = base(c.other, edition) + slug;
   const nav = groups.map(([en, es, names]) => `
@@ -91,7 +98,7 @@ function page(lang, guides, guide, origin, edition) {
 <meta charset="utf-8">
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(title)} · Ground ${releases[edition]} Beta</title>
+<title>${escape(title)} · Ground ${version}</title>
 <meta name="description" content="${escape(intro)}">
 <meta name="theme-color" content="#2146ed">
 <link rel="canonical" href="${origin}${path}">
@@ -110,7 +117,7 @@ ${icons}
     <a class="brand" href="${home(lang) || "/"}"><img src="/favicon.svg" alt="">Ground</a>
     <span class="vertical" aria-hidden="true">/</span>
     <a class="brand-title" href="${base(lang, edition)}installation">${c.docs}</a>
-    <span class="beta">Beta</span>
+    <span class="beta">${notice ? edition : "Beta"}</span>
     <div class="tools">
       <button class="tool search-open" aria-label="${c.search}" aria-haspopup="dialog" hidden>${icon("search-icon")}<span>${c.search}</span><kbd>Ctrl K</kbd></button>
       <a class="tool language" href="${other}" hreflang="${c.other}" lang="${c.other}" aria-label="${c.language}" data-code="${c.other.toUpperCase()}">${icon("globe")}<span>${c.language}</span></a>
@@ -121,18 +128,25 @@ ${icons}
 <div class="hero">
   <div class="banner">
     <img class="water" alt="" src="/favicon.svg">
+    ${notice ? `<p class="preview">${notice}</p>` : ""}
     <h1>${escape(title)}</h1>
     <p id="intro">${escape(intro)}</p>
   </div>
 </div>
 <div class="layout">
-  <aside class="left" id="chapters"><nav class="chapter-nav" aria-label="${c.menu}">${nav}</nav></aside>
+  <aside class="left" id="chapters"><nav class="chapter-nav" aria-label="${c.menu}">
+    <details class="editions">
+      <summary>${c.edition} ${edition}${icon("chevron")}</summary>
+      <ul>${versions}</ul>
+    </details>
+    ${nav}
+  </nav></aside>
   <main><article id="article" tabindex="-1">
     <details class="local contents"><summary>${label}${icon("chevron")}</summary>${contents}</details>
     ${article}
     <footer class="chapter-end">
       ${next ? `<a href="${base(lang, edition)}${next.slug}">${c.next} · ${escape(next.title)}${icon("arrow")}</a>` : ""}
-      <small>Ground ${releases[edition]} · Beta</small>
+      <small>Ground ${version}</small>
     </footer>
   </article></main>
   <aside class="right"><nav class="contents desktop" aria-label="${c.contents}">${label}${contents}</nav></aside>
