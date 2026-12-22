@@ -10,7 +10,8 @@ const initialDescription = description.textContent;
 const play = get("#play");
 const bars = document.querySelectorAll(".track i");
 const duration = 5000;
-const end = duration * copy.scenes.length;
+const last = copy.scenes.length;
+const end = duration * last;
 let time = 0;
 let frame;
 let start;
@@ -21,7 +22,7 @@ function pose(n) {
     h = board.clientHeight;
   const slim = w <= 540;
   if (n === 0 || n === 4) {
-    const s = slim ? w / 500 : Math.min(w / 1030, (h - 230) / 370, 1.5);
+    const s = slim ? w / 556 : Math.min(w / 1030, (h - 230) / 370, 1.5);
     return [
       s,
       -0.21 * s,
@@ -53,6 +54,12 @@ function position() {
   const from = pose(scene - 1);
   const target = pose(scene);
   const p = target.map((v, i) => from[i] + (v - from[i]) * eased);
+  if (scene) {
+    const settled = Math.max(0, (progress - 0.45) / 0.55);
+    const answer = get(".s" + scene + " text:last-child");
+    answer.style.opacity = settled;
+    answer.setAttribute("transform", "translate(0 " + 10 * (1 - settled) ** 2 + ")");
+  }
   get("#world").setAttribute("transform", "matrix(" + p.slice(0, 6).join(" ") + ")");
   get("#sheet").setAttribute("transform", "translate(0 " + p[6] + ")");
 }
@@ -61,7 +68,7 @@ function controls() {
   const action = reduced.matches
     ? scene === 0
       ? copy.open
-      : scene === 4
+      : scene === last
         ? copy.reset
         : copy.next
     : frame
@@ -101,14 +108,14 @@ function pause() {
 
 function advance(now) {
   time = Math.min(end, Math.max(0, now - start));
-  render(Math.min(4, 1 + Math.floor(time / duration)));
+  render(Math.min(last, 1 + Math.floor(time / duration)));
   if (time === end) pause();
   else frame = requestAnimationFrame(advance);
 }
 
 function toggle() {
   if (reduced.matches) {
-    const next = (scene + 1) % 5;
+    const next = (scene + 1) % (last + 1);
     time = next * duration;
     render(next);
     controls();

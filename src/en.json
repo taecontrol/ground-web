@@ -28,7 +28,7 @@
     "next": "Next scene",
     "reset": "Back to the start",
     "scenes": [
-      ["The meeting ends.", "After the call, Lía records the Friday launch in Ground note #142."],
+      ["You set a launch date.", "After the call, Lía records the Friday launch in Ground note #142."],
       [
         "Ana moves the launch up.",
         "Ana changes Friday to Thursday in the note because support is available on Thursday."

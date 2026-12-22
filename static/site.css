@@ -479,7 +479,7 @@ button:active {
     width: 14px;
   }
   .film {
-    min-height: 660px;
+    min-height: clamp(568px, 128vw, 660px);
   }
   .headline {
     font-size: clamp(34px, 9.5vw, 48px);
@@ -804,5 +804,19 @@ footer a:first-child {
 @media (max-width: 360px) {
   .film .languages a {
     padding-inline: 5px;
+  }
+}
+@media (max-width: 540px) {
+  .film:has(#play[hidden]) #world {
+    transform: matrix(2.14, -0.45, 1.05, 1.67, 600, 550);
+  }
+}
+@media (max-width: 540px) and (max-height: 660px) {
+  .film .headline {
+    top: 80px;
+    font-size: clamp(30px, 8.75vw, 39px);
+  }
+  .controls {
+    height: 96px;
   }
 }

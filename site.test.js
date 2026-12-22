@@ -43,6 +43,11 @@ for (const [lang, path, date] of [
       assert.equal(await page.locator("[rel=canonical]").getAttribute("href"), page.url());
       assert.ok((await page.locator("#example").innerText()).includes(date));
       assert.ok(await page.locator("#play").isHidden());
+      const sheet = await page.locator("#sheet").boundingBox();
+      assert.ok(
+        sheet.x >= 0 && sheet.x + sheet.width <= 320,
+        "The opening card fits without scripts",
+      );
       await page.locator("label[for=board-view]").click();
       const img = page.locator("figure:visible img");
       await img.scrollIntoViewIfNeeded();
@@ -62,6 +67,7 @@ for (const [lang, path, date] of [
   test(lang + " advances one scene per keypress with reduced motion", async (t) => {
     const page = await visit(t, path, { reducedMotion: "reduce" });
     for (const [width, height] of [
+      [320, 568],
       [320, 680],
       [390, 844],
       [540, 720],
@@ -73,6 +79,8 @@ for (const [lang, path, date] of [
         () => document.querySelector("#board").viewBox.baseVal.width === innerWidth,
       );
       const play = page.locator("#play");
+      const button = await play.boundingBox();
+      assert.ok(button.y + button.height <= height, "Playback starts within the viewport");
       await play.focus();
       for (let n = 0; n < 5; n++) {
         const box = await page.locator(".s" + n).boundingBox();
