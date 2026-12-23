@@ -1,6 +1,6 @@
 # Notas y tableros
 
-Una tarjeta es una nota con estado. Ábrela desde el tablero para consultar la decisión, los archivos y la conversación sobre el trabajo.
+Una tarjeta es una nota con estado. En el tablero y en las listas verás el número de la nota, por ejemplo #142, antes del título. Aunque cambies el título o muevas la tarjeta, puedes encontrarla por el mismo número.
 
 ## Escribir y citar notas {#write}
 

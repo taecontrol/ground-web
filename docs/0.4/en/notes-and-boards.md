@@ -1,6 +1,6 @@
 # Notes and boards
 
-A card is a note with a state. Open it from the board to read the decision, files and discussion behind the work.
+A card is a note with a state. The board and lists show the note’s number, such as #142, before its title. If you rename the note or move the card, you can still find it by the same number.
 
 ## Write and cite notes {#write}
 

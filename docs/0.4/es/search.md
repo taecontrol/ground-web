@@ -2,9 +2,15 @@
 
 Encuentra una nota por número, palabra o significado en los Espacios que puedes leer.
 
+## Buscar por número {#number}
+
+Abre **Buscar notas** con la lupa y escribe `142`. Ground muestra primero la nota `#142` y debajo las demás notas que contienen 142 en el texto. Si un filtro excluye la nota `#142`, aún puedes ver las otras coincidencias. Pulsa Intro para abrir el primer resultado.
+
+Escribe `#142` para buscar solo esa nota. Ambas búsquedas respetan los filtros y excluyen las notas de la papelera.
+
 ## Buscar por palabra {#keywords}
 
-Abre **Buscar notas** y escribe un número de nota como `#142`. También puedes probar con una palabra del título, del contenido o de las etiquetas. Puedes escribir el comienzo de una palabra y omitir tildes y mayúsculas. La búsqueda por palabras funciona incluso mientras Ground indexa las notas o si el proveedor deja de responder.
+En el mismo buscador, prueba con una palabra del título, del contenido o de las etiquetas. Basta con escribir el comienzo de la palabra en minúsculas y sin tildes. La búsqueda por palabras funciona incluso mientras Ground indexa las notas o si el proveedor deja de responder.
 
 ## Buscar por significado {#meaning}
 

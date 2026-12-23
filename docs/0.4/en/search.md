@@ -2,9 +2,15 @@
 
 Find a note by number, keyword or meaning across the Spaces you can read.
 
+## Search by number {#number}
+
+Open **Search notes** with the magnifying glass and type `142`. Ground lists note `#142` first, followed by other notes with 142 in the text. If a filter hides note `#142`, the other matches can still appear. Press Enter to open the first result.
+
+Type `#142` to look for that note alone. Both searches respect your filters and skip notes in the trash.
+
 ## Search by keyword {#keywords}
 
-Open **Search notes** and enter a note number such as `#142`. You can also try a word from the title, body or tags. You can type the start of a word and skip accents and capitalization. Keyword search works even while Ground indexes notes or the search provider is offline.
+In the same search box, try a word from the title, body or tags. You can type the start of a word and skip accents and capitalization. Keyword search works even while Ground indexes notes or the search provider is offline.
 
 ## Search by meaning {#meaning}
 
