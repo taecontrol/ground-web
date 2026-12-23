@@ -2,7 +2,7 @@
 
 Keep the database, files and application key together when moving or updating a community.
 
-## Before you start the preview {#search}
+## Before you start Ground 0.4.0 {#search}
 
 Check `SEMANTIC_SEARCH_ENABLED` in `.env` before you upgrade. Search by meaning is off by default. If you already set it to `true` and configured a provider, Ground can start sending that provider the titles and text of existing and new notes in every Space, including members-only Spaces. The provider can also receive searches as people type and queries from agents.
 
@@ -23,8 +23,6 @@ git rev-parse HEAD > backup/revision
 
 If a step fails, check whether Ground stopped. Keep the original volumes and resolve the failure before updating. Restart the unchanged service with `docker compose start ground`. Protect the backup like the live database. Never run `docker compose down -v` on data you need.
 
-If you took the backup to try the preview, restart the live beta with `docker compose start ground` after the backup succeeds. Run the remaining steps only on the test copy.
-
 ## Test recovery {#restore}
 
 Use an isolated copy at the recorded revision. In the copy’s `.env`, set `COMPOSE_PROJECT_NAME` to an unused name such as `ground-test` so Compose creates separate volumes. If you share a host, use a free port in the copy’s `compose.yaml`, for example `127.0.0.1:8001:8000`, and adjust `APP_URL`. Confirm the project name with `docker compose config | grep '^name:'` before starting any service.
@@ -33,11 +31,13 @@ Start only Postgres with `docker compose up -d postgres`. Before Ground starts a
 
 ## Apply an update {#upgrade}
 
-Try the preview on an isolated copy of your backup. Keep the live installation on the [published beta](https://ground.taecontrol.com/docs/0.3/upgrades). Stop all copies of Ground that write to the test database before migration. Older versions cannot keep the board order up to date. In the test copy, compare the Compose file and settings before starting Ground.
+Read the [0.4.0 release notes](https://github.com/taecontrol/ground/releases/tag/v0.4.0) and compare the Compose file and environment settings. Test the upgrade on an isolated copy first. Then run these commands in the original project directory with your existing `APP_KEY`.
+
+Stop every instance of Ground that writes to the same database before upgrading. Older versions cannot record changes to the board order. Keep them stopped during migration and restart them only after all instances are on the new version.
 
 ```sh
-git fetch origin main &&
-git switch --detach FETCH_HEAD &&
+git fetch --tags &&
+git switch --detach v0.4.0 &&
 docker compose config | grep '^[[:space:]]*SEMANTIC_SEARCH_ENABLED:'
 ```
 
@@ -49,4 +49,4 @@ docker compose ps &&
 docker compose logs --tail=80 ground
 ```
 
-On startup, Ground saves the order you saw in each column. Compare the board before and after the upgrade. Check sign-in, a saved note, an attachment and an agent read. If the old code cannot read the migrated schema, roll back with a matching backup and revision. Restoring a backup loses changes made after it.
+On startup, Ground saves the order you saw in each column. Compare the board before and after the upgrade. Check sign-in, a saved note, an attachment and an agent read. To roll back, restore the previous revision and its matching backup together. Restoring a backup loses changes made after it.

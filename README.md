@@ -19,6 +19,6 @@ The build writes HTML, Markdown and a localized `llms.txt` index. The Cloudflare
 Run the preview through Wrangler to test the redirects and headers. For example, compare these requests against the same article.
 
 ```sh
-curl -i -H 'Accept: text/html' http://localhost:8787/docs/0.3/installation
-curl -i -H 'Accept: text/markdown' http://localhost:8787/docs/0.3/installation
+curl -i -H 'Accept: text/html' http://localhost:8787/docs/0.4/installation
+curl -i -H 'Accept: text/markdown' http://localhost:8787/docs/0.4/installation
 ```

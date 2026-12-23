@@ -12,14 +12,14 @@ Compose includes PostgreSQL 18. For a shared installation, choose the [public ad
 
 ## Download Ground {#download}
 
-To try [card ordering](notes-and-boards.md#order), clone the development branch in a separate directory. The code on `main` can change before the next beta. For the published beta, follow the [0.3 installation guide](https://ground.taecontrol.com/docs/0.3/installation).
+Clone [Ground 0.4.0 Beta](https://github.com/taecontrol/ground/releases/tag/v0.4.0) for a new installation. If you already run Ground, follow the [upgrade guide](upgrades.md) to keep your data.
 
 ```sh
-git clone --branch main https://github.com/taecontrol/ground.git ground-preview
-cd ground-preview
+git clone --branch v0.4.0 https://github.com/taecontrol/ground.git
+cd ground
 ```
 
-With the default Compose settings, this copy starts with no notes and needs port 8000 free. If Ground already uses that port, try the preview on another computer.
+The default Compose setup needs port 8000 free. This release lets you [put cards in order](notes-and-boards.md#order) within a column and across columns.
 
 ## Start the services {#start}
 
