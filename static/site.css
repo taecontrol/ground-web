@@ -314,8 +314,8 @@ details[open] svg { rotate: 45deg; }
   .card .face { width: 1.5rem; height: 1.5rem; }
   .card .who { font-size: .82rem; }
   .stage .invite { padding-block: .27rem; }
-  .stage .slip:not(.is-docked) { transition: opacity .35s; }
-  .stage:not([data-step="0"]) .slip:not(.is-docked) { opacity: 0; }
+  .stage .slip:not(.is-docked) { transition: --show .35s; }
+  .stage:not([data-step="0"]) .slip:not(.is-docked) { --show: 0; }
   .stage .caption { font-size: 1.39rem; }
   .stage .board { top: 10.1rem; }
   .stage .tour { padding-block: .25rem; }
@@ -338,7 +338,7 @@ details[open] svg { rotate: 45deg; }
   }
 }
 @media (max-width: 48rem) and (max-height: 47rem) {
-  .stage.is-card .slip[data-who="codex"] { visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+  .stage.is-card .slip[data-who="codex"] { visibility: hidden; --show: 0; transition: --show .3s, visibility 0s .3s; }
 }
 @media (max-width: 24rem) {
   .stage .row.why p { font-size: 1.2rem; }

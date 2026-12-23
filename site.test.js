@@ -160,6 +160,19 @@ test("the demo waits for consent, plays through the board and replays", async (t
   assert.equal(await step(page), "6");
 });
 
+test("the film animates nothing that Safari 27.3 fails to paint while the page updates every frame", async (t) => {
+  const page = await visit(t, "/", { viewport: {width: 390, height: 640} });
+  const animated = () => page.evaluate(() => {
+    const keys = document.querySelector(".stage").getAnimations({ subtree: true }).filter((animation) => !animation.effect.target.closest("a, .leave")).flatMap((animation) => animation.effect.getKeyframes().flatMap(Object.keys));
+    return { film: keys.includes("--away"), stalled: keys.filter((key) => ["opacity", "transform", "translate", "rotate", "scale", "filter"].includes(key)) };
+  });
+  await page.click("[data-leave]");
+  assert.deepEqual(await animated(), { film: true, stalled: [] });
+  for (const control of [2, 3, 4, 5, 1, 6].map((number) => `[data-go="${number}"]`).concat("[data-open]", "[data-close]")) {
+    await page.click(control);
+    assert.deepEqual((await animated()).stalled, [], control);
+  }
+});
 
 test("a reduced-motion scene stays still between keyboard actions", async (t) => {
   const page = await visit(t, "/es", { reducedMotion, viewport: {width: 390, height: 844} });
