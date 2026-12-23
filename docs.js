@@ -27,6 +27,7 @@ const ui = {
 };
 const icons = readFileSync("src/docs-icons.svg", "utf8");
 const icon = name => `<svg class="icon ${name}" aria-hidden="true"><use href="#${name}"/></svg>`;
+const guideLink = /\]\(([a-z-]+)\.md(#[a-z0-9-]+)?\)/g;
 const home = lang => lang === "es" ? "/es" : "";
 const base = (lang, edition) => `${home(lang)}/docs/${edition}/`;
 const editionName = (lang, edition) => `${edition} · ${releases[edition] ? "Beta" : ui[lang].preview}`;
@@ -79,7 +80,7 @@ function page(lang, guides, guide, origin, edition) {
   const contents = `<ul>${sections.map(s => `<li><a href="#${s.id}">${escape(s.name)}</a></li>`).join("")}</ul>`;
   const label = `<span class="contents-title">${icon("list")}${c.contents}</span>`;
   const article = sections.map(({id, name, body}) => {
-    const html = marked.parse(body.replace(/\]\(([a-z-]+)\.md\)/g, "]($1)"))
+    const html = marked.parse(body.replace(guideLink, "]($1$2)"))
       .replace(/<pre><code class="language-(\w+)">([\s\S]*?)<\/code><\/pre>/g,
         (_, kind, code) => `<div class="codebox"><div class="codebar"><span>${kind === "sh" ? "Terminal" : kind.toUpperCase()}</span>
         <button class="copy" hidden>${icon("copy-icon")}<span>${c.copy}</span></button></div>
@@ -187,14 +188,16 @@ function buildEdition(origin, edition) {
     }
     for (const guide of guides.values()) {
       const { slug, raw, sections } = guide;
-      for (const [, name] of raw.matchAll(/\]\(([a-z-]+)\.md\)/g)) {
-        if (!guides.has(name)) throw new Error(`Broken guide link in ${lang}/${slug}: ${name}`);
+      for (const [, name, fragment] of raw.matchAll(guideLink)) {
+        const target = guides.get(name);
+        if (!target || (fragment && !target.sections.some(s => s.id === fragment.slice(1))))
+          throw new Error(`Broken guide link in ${lang}/${slug}: ${name}${fragment ?? ""}`);
       }
       const keys = sections.map(s => s.id).join(",");
       if (lang === "en") ids.set(slug, keys);
       else if (ids.get(slug) !== keys) throw new Error(`Mismatched sections in ${slug}`);
       writeFileSync(folder + slug + ".html", page(lang, guides, guide, origin, edition));
-      writeFileSync(folder + slug + ".md", raw + "\n");
+      writeFileSync(folder + slug + ".md", raw.replace(guideLink, "]($1.md)") + "\n");
       paths.push(base(lang, edition) + slug);
     }
   }
