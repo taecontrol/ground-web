@@ -101,6 +101,18 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
     assert.equal((await fetch(origin + base + "missing")).status, 404);
   });
 
+  test(lang + " follows the installation link to card ordering in the same edition", async t => {
+    const preview = origin + prefix + "/docs/0.4/";
+    const page = await browser.newPage({viewport:{width:390, height:844}});
+    t.after(() => page.close());
+    await page.goto(preview + "installation");
+    await page.locator('#download a[href$="#order"]').click();
+    assert.equal(page.url(), preview + "notes-and-boards#order");
+    assert.ok(await page.locator("#order h2").isVisible());
+    const source = await fetch(preview + "installation.md");
+    assert.match(await source.text(), /\]\(notes-and-boards\.md\)/);
+  });
+
   for (const width of [320, 390, 1024, 1440]) {
     test(lang + " " + width + " navigates, searches and changes language at the same section", async (t) => {
       const page = await browser.newPage({viewport:{width, height:844}, permissions:["clipboard-read","clipboard-write"]});
