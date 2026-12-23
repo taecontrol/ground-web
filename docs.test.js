@@ -16,12 +16,12 @@ after(async () => {
 });
 
 for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
-  const base = prefix + "/docs/0.3/";
-  test(lang + " keeps the 0.2 manual available alongside the 0.3 beta", async t => {
-    const previous = prefix + "/docs/0.2/";
+  const base = prefix + "/docs/0.4/";
+  test(lang + " keeps the 0.2 and 0.3 manuals available alongside the 0.4 beta", async t => {
+    const previous = [prefix + "/docs/0.3/", prefix + "/docs/0.2/"];
     const index = await (await fetch(origin + prefix + "/llms.txt")).text();
-    assert.ok(!index.includes(previous));
-    for (const [path, tag] of [[base, "v0.3.0"], [previous, "v0.2.0"]]) {
+    for (const path of previous) assert.ok(!index.includes(path));
+    for (const [path, tag] of [[base, "v0.4.0"], [previous[0], "v0.3.0"], [previous[1], "v0.2.0"]]) {
       const entry = await fetch(origin + path);
       assert.equal(entry.url, origin + path + "installation");
       const text = await entry.text();
@@ -30,31 +30,34 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
     }
     const upgrade = await (await fetch(origin + base + "upgrades.md")).text();
     const warning = upgrade.indexOf("SEMANTIC_SEARCH_ENABLED=false");
-    assert.ok(warning >= 0 && warning < upgrade.indexOf("git switch --detach v0.3.0"));
-    const names = readdirSync("dist" + previous).filter(file => file.endsWith(".md"));
-    assert.equal(names.length, 19);
-    for (const file of names) {
-      const url = origin + previous + file.slice(0, -3);
-      for (const accept of ["text/html", "text/markdown"]) {
-        const response = await fetch(url, {headers: {accept}});
-        assert.equal(response.status, 200, url);
-        assert.ok(response.headers.get("content-type").startsWith(accept));
-        const body = await response.text();
-        if (accept === "text/markdown") {
-          assert.equal(body, readFileSync("dist" + previous + file, "utf8"));
-          assert.doesNotMatch(body, /<nav|<button|\{#/);
-        } else assert.ok(body.includes("Ground 0.2.0 Beta"));
+    assert.ok(warning >= 0 && warning < upgrade.indexOf("git switch --detach v0.4.0"));
+    assert.doesNotMatch(upgrade, /FETCH_HEAD|git fetch origin main/);
+    for (const [path, version] of [[previous[0], "0.3.0"], [previous[1], "0.2.0"]]) {
+      const names = readdirSync("dist" + path).filter(file => file.endsWith(".md"));
+      assert.equal(names.length, 19);
+      for (const file of names) {
+        const url = origin + path + file.slice(0, -3);
+        for (const accept of ["text/html", "text/markdown"]) {
+          const response = await fetch(url, {headers: {accept}});
+          assert.equal(response.status, 200, url);
+          assert.ok(response.headers.get("content-type").startsWith(accept));
+          const body = await response.text();
+          if (accept === "text/markdown") {
+            assert.equal(body, readFileSync("dist" + path + file, "utf8"));
+            assert.doesNotMatch(body, /<nav|<button|\{#/);
+          } else assert.ok(body.includes("Ground " + version + " Beta"));
+        }
       }
     }
     const page = await browser.newPage({viewport:{width:390, height:844}});
     t.after(() => page.close());
     await page.goto(origin + base + "search");
-    for (const target of [previous, base]) {
+    for (const target of [...previous, base]) {
       await page.locator(".mobile-menu").click();
       await page.locator(".editions summary").click();
       await page.locator(`.editions a[href="${target}search"]`).click();
       await page.waitForURL(origin + target + "search");
-      assert.equal(await page.locator("#meaning").count(), target === base ? 1 : 0);
+      assert.equal(await page.locator("#meaning").count(), target === previous[1] ? 0 : 1);
       assert.equal(await page.locator(".preview").count(), 0);
     }
   });
@@ -80,10 +83,10 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
         assert.equal(response.status, 200, url + suffix);
         assert.ok(response.headers.get("content-type").startsWith(type), url + suffix);
         const body = await response.text();
-        assert.doesNotMatch(body, /Ground 0\.3 · (Preview|Vista previa)|Ground null/);
+        assert.doesNotMatch(body, /Ground 0\.4 · (Preview|Vista previa)|Ground null/);
         if (type === "text/markdown") assert.equal(body, md);
         else {
-          assert.ok(body.includes("Ground 0.3.0 Beta"));
+          assert.ok(body.includes("Ground 0.4.0 Beta"));
           assert.ok(body.includes('<html lang="' + lang + '">'));
           assert.ok(body.includes('<h1>' + md.split("\n")[0].slice(2) + '</h1>'));
           assert.match(response.headers.get("vary"), /accept/i);
@@ -102,14 +105,14 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
   });
 
   test(lang + " follows the installation link to card ordering in the same edition", async t => {
-    const preview = origin + prefix + "/docs/0.4/";
+    const edition = origin + base;
     const page = await browser.newPage({viewport:{width:390, height:844}});
     t.after(() => page.close());
-    await page.goto(preview + "installation");
+    await page.goto(edition + "installation");
     await page.locator('#download a[href$="#order"]').click();
-    assert.equal(page.url(), preview + "notes-and-boards#order");
+    assert.equal(page.url(), edition + "notes-and-boards#order");
     assert.ok(await page.locator("#order h2").isVisible());
-    const source = await fetch(preview + "installation.md");
+    const source = await fetch(edition + "installation.md");
     assert.match(await source.text(), /\]\(notes-and-boards\.md\)/);
   });
 
@@ -127,7 +130,7 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth), width);
       assert.equal(await page.getByText(/Ver Markdown|View Markdown/).count(),0);
       await page.locator(".copy").first().click();
-      assert.match(await page.evaluate(()=>navigator.clipboard.readText()), /git clone --branch v0\.3\.0/);
+      assert.match(await page.evaluate(()=>navigator.clipboard.readText()), /git clone --branch v0\.4\.0/);
       if (width < 600) await page.locator(".mobile-menu").click();
       await page.locator('.chapter-nav a[href$="/configuration"]').click();
       await page.waitForURL("**" + base + "configuration");
@@ -141,7 +144,7 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
       await field.press("Enter");
       await page.waitForURL("**/configuration#trusted-proxy");
       await page.locator('.language[href$="#trusted-proxy"]').click();
-      const translated = (lang === "es" ? "" : "/es") + "/docs/0.3/configuration#trusted-proxy";
+      const translated = (lang === "es" ? "" : "/es") + "/docs/0.4/configuration#trusted-proxy";
       await page.waitForURL(origin + translated);
       await page.waitForFunction(() => !document.activeViewTransition);
       await page.reload();

@@ -12,14 +12,14 @@ Compose incluye PostgreSQL 18. Si vas a compartir la instalación, elige la [dir
 
 ## Descargar Ground {#download}
 
-Para probar el [orden de las tarjetas](notes-and-boards.md#order), clona la rama de desarrollo en una carpeta aparte. El código de `main` puede cambiar antes de la próxima beta. Para instalar la beta publicada, sigue la [guía de la 0.3](https://ground.taecontrol.com/es/docs/0.3/installation).
+Para una instalación nueva, clona [Ground 0.4.0 Beta](https://github.com/taecontrol/ground/releases/tag/v0.4.0). Si ya usas Ground, sigue la [guía de actualización](upgrades.md) para conservar tus datos.
 
 ```sh
-git clone --branch main https://github.com/taecontrol/ground.git ground-preview
-cd ground-preview
+git clone --branch v0.4.0 https://github.com/taecontrol/ground.git
+cd ground
 ```
 
-Con la configuración predeterminada de Compose, esta copia empieza sin notas y necesita el puerto 8000 libre. Si ya tienes Ground en marcha en ese puerto, prueba la vista previa en otro equipo.
+La configuración predeterminada de Compose necesita el puerto 8000 libre. Esta versión permite [ordenar las tarjetas](notes-and-boards.md#order) dentro de una columna y entre columnas.
 
 ## Iniciar los servicios {#start}
 
