@@ -199,7 +199,7 @@
       return transition.updateCallbackDone;
     }
     paint();
-    if ((view.step > 2 || wasOnBoard) && !calm.matches) caption.animate([{ opacity: 0, translate: "0 .9rem", filter: "blur(6px)" }, {}], { duration: 700, easing: "cubic-bezier(.16, 1, .3, 1)" });
+    if ((view.step > 2 || wasOnBoard) && !calm.matches) caption.animate([{ "--show": 0, "--away": 1 }, { "--show": 1, "--away": 0 }], { duration: 700, easing: "cubic-bezier(.16, 1, .3, 1)" });
     return Promise.resolve();
   }
 

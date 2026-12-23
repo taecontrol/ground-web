@@ -11,6 +11,13 @@
   font-display: swap;
 }
 
+/* Safari 27.3 can stop painting opacity, transform, translate and filter animations
+   on 60 Hz screens while a page uses requestAnimationFrame, as the film does
+   (webkit.org/b/332476). It does not hand registered custom properties to that
+   system, so the film animates these numbers and derives the styles from them. */
+@property --show { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --away { syntax: "<number>"; inherits: false; initial-value: 0; }
+
 :root {
   --ocean: #2146ed;
   --deep: #0d1f7c;
@@ -107,7 +114,9 @@ svg { display: block; width: 1.25em; height: 1.25em; fill: currentColor; flex: n
   font-size: 4.5rem;
   line-height: 1.04;
   letter-spacing: -.035em;
-  transition: opacity .35s, translate .6s var(--settle);
+  opacity: var(--show);
+  translate: 0 calc(var(--away) * -1.5rem);
+  transition: --show .35s, --away .6s var(--settle);
 }
 h1 .given, h1 .asked { display: block; }
 h1 .asked { color: var(--mist); }
@@ -125,7 +134,8 @@ h1 .asked { color: var(--mist); }
   align-items: flex-end;
   justify-content: space-between;
   gap: 3rem;
-  transition: opacity .3s;
+  opacity: var(--show);
+  transition: --show .3s;
 }
 .offer p { max-width: 32rem; font-size: 1.5rem; line-height: 1.3; text-wrap: balance; }
 .leave {
@@ -154,14 +164,14 @@ h1 .asked { color: var(--mist); }
   letter-spacing: -.032em;
   text-wrap: balance;
 }
-.saving { opacity: 0; translate: 0 1.5rem; transition: opacity .5s .25s, translate .8s .25s var(--settle); }
+.saving { --show: 0; --away: 1; opacity: var(--show); translate: 0 calc(var(--away) * 1.5rem); transition: --show .5s .25s, --away .8s .25s var(--settle); }
 .caption [data-subline] { margin-top: .75rem; font-size: 1.5rem; color: var(--soft); text-wrap: balance; }
 .caption [data-subline]:empty { display: none; }
-.room .caption { view-transition-name: caption; }
+.room .caption { view-transition-name: caption; opacity: var(--show); translate: 0 calc(var(--away) * .9rem); filter: blur(calc(var(--away) * 6px)); }
 [data-step="0"] .saving { transition-duration: .2s; transition-delay: 0s; }
-.stage:not([data-step="0"]) h1 { opacity: 0; translate: 0 -1.5rem; }
-.stage:not([data-step="0"]) .offer { opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
-.stage:not([data-step="0"]) .saving { opacity: 1; translate: 0 0; }
+.stage:not([data-step="0"]) h1 { --show: 0; --away: 1; }
+.stage:not([data-step="0"]) .offer { --show: 0; visibility: hidden; transition: --show .25s, visibility 0s .25s; }
+.stage:not([data-step="0"]) .saving { --show: 1; --away: 0; }
 
 .you, .trace {
   position: absolute;
@@ -178,8 +188,8 @@ h1 .asked { color: var(--mist); }
 .you { z-index: 3; color: var(--paper); transition: color .6s; will-change: transform; }
 .stage[data-step="1"] .you { color: #7b93ff; }
 .stage[data-step="2"] .you { transition: color .5s .75s; }
-.trace { color: #e6edff; font-weight: 700; transition: opacity 1s; }
-.stage[data-step="6"] .trace { opacity: 0; }
+.trace { color: #e6edff; font-weight: 700; opacity: var(--show); transition: --show 1s; }
+.stage[data-step="6"] .trace { --show: 0; }
 
 .wall { position: absolute; inset: 0; overflow: clip; background: var(--wall); }
 .sun {
@@ -207,11 +217,13 @@ h1 .asked { color: var(--mist); }
   position: relative;
   height: calc(var(--row) * 4 + 4rem);
   visibility: hidden;
-  opacity: 0;
-  transform: translateY(14rem) scale(.32) rotate(-9deg);
-  transition: transform .9s var(--settle), opacity .2s, visibility 0s .3s;
+  --show: 0;
+  --away: 1;
+  opacity: var(--show);
+  transform: translateY(calc(var(--away) * 14rem)) scale(calc(1 - var(--away) * .68)) rotate(calc(var(--away) * -9deg));
+  transition: --away .9s var(--settle), --show .2s, visibility 0s .3s;
 }
-.stage:not([data-step="0"]) .sheet { pointer-events: auto; visibility: visible; opacity: 1; transform: none; transition: transform .9s var(--settle), opacity .2s; }
+.stage:not([data-step="0"]) .sheet { pointer-events: auto; visibility: visible; --show: 1; --away: 0; transition: --away .9s var(--settle), --show .2s; }
 .stage[data-step="6"]:not(.is-open) .desk { display: none; }
 
 .sheet > header, .sheet > .row, .flap { background: var(--paper); }
@@ -255,8 +267,8 @@ h1 .asked { color: var(--mist); }
 }
 .row.is-read h2 > span, .row.is-read.why p > span { background-size: 100% 42%; }
 .row h2 > span { display: inline-block; }
-.sheet .row > * > span { transition: opacity .5s, background-size .7s .15s var(--settle); }
-.sheet.is-blank [data-row="ana"] h2 > span, .sheet.is-blank [data-row="leo"] p > span { opacity: 0; }
+.sheet .row > * > span { opacity: var(--show); transition: --show .5s, background-size .7s .15s var(--settle); }
+.sheet.is-blank [data-row="ana"] h2 > span, .sheet.is-blank [data-row="leo"] p > span { --show: 0; }
 
 .flap {
   position: relative;
@@ -264,14 +276,15 @@ h1 .asked { color: var(--mist); }
   padding-top: 1.25rem;
   border-radius: 0 0 1.25rem 1.25rem;
   transform-origin: 50% 1.25rem;
-  transform: perspective(70rem) rotateX(-96deg);
+  --away: 1;
+  transform: perspective(70rem) rotateX(calc(var(--away) * -96deg));
   visibility: hidden;
-  transition: transform .5s cubic-bezier(.5, 0, .8, .4), visibility 0s .5s;
+  transition: --away .5s cubic-bezier(.5, 0, .8, .4), visibility 0s .5s;
 }
 .flap::before { content: ""; position: absolute; inset: 1.25rem 2.25rem auto; height: 1px; background: #d5dfff; }
-.flap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--deep); opacity: .5; transition: opacity .5s; pointer-events: none; }
-.is-card .flap { transform: perspective(70rem) rotateX(0); visibility: visible; transition: transform .85s var(--settle); }
-.is-card .flap::after { opacity: 0; transition: opacity .85s var(--settle); }
+.flap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--deep); --show: .5; opacity: var(--show); transition: --show .5s; pointer-events: none; }
+.is-card .flap { --away: 0; visibility: visible; transition: --away .85s var(--settle); }
+.is-card .flap::after { --show: 0; transition: --show .85s var(--settle); }
 .face {
   display: grid;
   place-items: center;
@@ -301,17 +314,18 @@ h1 .asked { color: var(--mist); }
   inset: 0;
   height: 45%;
   background: linear-gradient(#d3deff00, #d3deff 45% 55%, #d3deff00);
-  transform: translateY(-110%);
+  --away: 0;
+  transform: translateY(calc(var(--away) * 350% - 110%));
 }
 .is-scanned .gaze::before { animation: scan 1.5s cubic-bezier(.45, 0, .4, 1); }
-@keyframes scan { to { transform: translateY(240%); } }
+@keyframes scan { to { --away: 1; } }
 
 .socket { position: absolute; width: 0; height: 0; right: calc(100% - 1rem); top: 50%; --ax: 1; --ay: .5; }
 .row.why .socket { top: calc(50% - .25rem); }
 .socket.reader { right: auto; left: calc(100% - 1rem); top: calc(3.75rem + var(--row)); --ax: 0; }
 
 .slips { position: absolute; z-index: 5; inset: 0; pointer-events: none; }
-.slip { position: absolute; top: 0; left: 0; color: var(--paper); will-change: transform; transition: opacity .3s; visibility: hidden; }
+.slip { position: absolute; top: 0; left: 0; color: var(--paper); will-change: transform; opacity: var(--show); transition: --show .3s; visibility: hidden; }
 .slip.is-here { visibility: visible; }
 .slip .body {
   position: relative;
@@ -332,7 +346,7 @@ h1 .asked { color: var(--mist); }
 .slip.is-docked .body { background-color: var(--paper); color: var(--ocean); }
 .slip.is-docked b { color: var(--soft); }
 .slip.is-docked b i { background: #e2eaff; color: var(--deep); }
-.stage[data-step="6"]:not(.is-open) .slip { opacity: 0; visibility: hidden; transition: none; }
+.stage[data-step="6"]:not(.is-open) .slip { --show: 0; visibility: hidden; transition: none; }
 
 .board {
   position: absolute;
@@ -397,10 +411,11 @@ button.card strong { justify-self: start; font-size: 1.9rem; font-weight: 600; l
   line-height: 1.1;
   pointer-events: none;
   visibility: hidden;
+  opacity: var(--show);
   transform-origin: 0 0;
 }
 .stage[data-step="6"] .tag { visibility: visible; view-transition-name: you; }
-.stage.is-open .tag { opacity: 0; transition: opacity .3s .7s; }
+.stage.is-open .tag { --show: 0; transition: --show .3s .7s; }
 
 .tour {
   position: absolute;
@@ -413,11 +428,13 @@ button.card strong { justify-self: start; font-size: 1.9rem; font-weight: 600; l
   border-radius: 1.25rem;
   background: var(--paper);
   visibility: hidden;
-  opacity: 0;
-  translate: 0 1rem;
-  transition: opacity .25s, translate .3s, visibility 0s .3s;
+  --show: 0;
+  --away: 1;
+  opacity: var(--show);
+  translate: 0 calc(var(--away) * 1rem);
+  transition: --show .25s, --away .3s, visibility 0s .3s;
 }
-.stage:not([data-step="0"]) .tour { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .4s .3s, translate .7s .3s var(--settle); }
+.stage:not([data-step="0"]) .tour { visibility: visible; --show: 1; --away: 0; transition: --show .4s .3s, --away .7s .3s var(--settle); }
 .tour ol { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
 .tour li { display: grid; }
 .tour li button { position: relative; display: flex; align-items: flex-end; min-height: 3rem; padding-bottom: .9rem; line-height: 1.1; text-align: left; color: var(--soft); font-weight: 500; transition: color .2s; }
