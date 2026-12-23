@@ -28,9 +28,27 @@ Use these names as MCP tools or HTTP operation paths. Read the current IDs and v
 - `update_card` requires `number`, `card_version` and `change`. Set `kind` to `create` with card fields, `state` with `state`, `assignee` with `assignee`, `date` with `due`, `clear_date`, `reference` with `external_reference` (null clears it), or `remove` to keep the plain note.
 - `delete_note` takes `number`, `text_version` and `card_version` to move a note to Trash. Read both versions even for plain notes. On `stale_version` read again and reconsider the change.
 
+## Put cards in order {#order}
+
+Call `list_column` with `space` and `state` from `list_spaces`. Collect `cards` in page order. Each card includes `number`, `title`, `card_version` and `movement`, which identifies its last move. You can also read finished columns.
+
+To put card #142 between #12 and #15, read the source column and, if different, the destination column. Send the version and `movement` of #142 and the destination state to `update_card`. You need write access.
+
 ```json
-{"number":142,"card_version":3,"change":{"kind":"state","state":2}}
+{
+  "number": 142,
+  "card_version": 3,
+  "change": {"kind": "state", "state": 2},
+  "placement": {
+    "movement": "87d52bba-6fa0-40fb-8de5-9553d981f27f",
+    "gap": {"previous": 12, "next": 15}
+  }
+}
 ```
+
+Choose adjacent cards after excluding the card you are moving. Use `null` for `previous` to put it first, for `next` to put it last and for both in an empty column. If you omit `placement`, a change of column puts the card last.
+
+Reordering within a column changes `movement` and keeps `card_version`. On `stale_position`, `stale_version` or a lost response, read the columns again before deciding whether the card still needs moving.
 
 ## Transfer files {#files}
 

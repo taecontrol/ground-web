@@ -22,7 +22,7 @@ You can also hold the card still until it lifts, then release. Tap the top half 
 
 With the keyboard, focus the card title. Hold Alt and press Up or Down to move the card within its column. Alt with Left or Right moves it to the end of the next column in that direction.
 
-New and restored cards go to the end. So do cards moved by an agent, by changing state on the note or by dropping on a collapsed column. Editing the note leaves the card in place.
+New and restored cards go to the end. Changing the state on the note or dropping a card on a collapsed column also puts it last. Agents with write access can [choose a position](operations.md#order). If they change columns without specifying a position, the card goes last. Editing the note leaves the card in place.
 
 ## Organize columns {#columns}
 

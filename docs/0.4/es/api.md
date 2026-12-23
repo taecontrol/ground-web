@@ -1,6 +1,6 @@
 # API HTTP y MCP
 
-Usa las mismas 19 operaciones por HTTP o desde un cliente MCP. Autoriza cada conexión por separado para el recurso que va a consultar.
+Usa las mismas 20 operaciones por HTTP o desde un cliente MCP. Autoriza cada conexión por separado para el recurso que va a consultar.
 
 ## Autorizar un cliente {#oauth}
 
@@ -32,6 +32,6 @@ En lecturas paginadas, repite los argumentos pasando `next_cursor` como `cursor`
 
 - **401** indica que la credencial no autoriza la llamada. Revisa el recurso y la conexión. **403** con `read_only` requiere permiso de escritura. Un 403 también puede indicar `agent_suspended` o una cabecera Origin distinta de la dirección del servidor.
 - **404** con `not_found` también puede indicar que el elemento es inaccesible.
-- **409** señala un conflicto. Lee las versiones, la solicitud o la referencia actual antes de cambiar algo. Para `retry_key_conflict` revisa los argumentos originales. Para `ambiguous_passage` o `passage_not_found` busca una coincidencia única.
+- **409** señala un conflicto. Lee las versiones, la solicitud o la referencia actual antes de cambiar algo. Ante `stale_position`, vuelve a leer el orden con [list_column](operations.md#order) antes de mover la tarjeta. Para `retry_key_conflict` revisa los argumentos originales. Para `ambiguous_passage` o `passage_not_found` busca una coincidencia única.
 - **410** indica que venció la subida. **413** indica una petición demasiado grande. **422** incluye argumentos inválidos. Revisa `error.code`, `field` y `retryable` cuando aparezcan.
 - Ante **429**, espera antes de reintentar. El registro permite 20 solicitudes por minuto y el canje de tokens permite 60.

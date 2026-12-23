@@ -22,7 +22,7 @@ También puedes mantener pulsada la tarjeta y soltarla sin moverla. Toca la mita
 
 Con el teclado, lleva el foco al título de la tarjeta. Mantén pulsada la tecla Alt y usa las flechas arriba o abajo para moverla dentro de su columna. Con Alt y la flecha izquierda o derecha la llevas al final de la columna de ese lado.
 
-Las tarjetas nuevas y las que vuelven de la papelera quedan al final. También quedan al final si las mueve un agente, si cambias el estado en la nota o si las sueltas en una columna plegada. Editar el texto de la nota conserva la posición.
+Las tarjetas nuevas y las que vuelven de la papelera quedan al final. También quedan al final si cambias el estado en la nota o si las sueltas en una columna plegada. Los agentes con permiso de escritura pueden [elegir la posición](operations.md#order). Si cambian una tarjeta de columna sin indicar la posición, queda al final. Editar el texto de la nota conserva la posición.
 
 ## Organizar columnas {#columns}
 

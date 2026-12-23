@@ -1,6 +1,6 @@
 # HTTP API and MCP
 
-Use the same 19 operations through HTTP or an MCP client. Authorize each connection separately for the resource it will call.
+Use the same 20 operations through HTTP or an MCP client. Authorize each connection separately for the resource it will call.
 
 ## Authorize a client {#oauth}
 
@@ -32,6 +32,6 @@ For paginated reads, repeat your arguments with `cursor` set to `next_cursor` un
 
 - **401** means the credential cannot authorize this call. Check the resource and connection. **403** with `read_only` requires write access. A 403 can also indicate `agent_suspended` or an Origin header that differs from the server address.
 - **404** with `not_found` can also mean the item is inaccessible.
-- **409** signals a conflict. Read the current versions, request or reference before changing anything. For `retry_key_conflict` check the original input. For `ambiguous_passage` or `passage_not_found` choose a unique match.
+- **409** signals a conflict. Read the current versions, request or reference before changing anything. On `stale_position`, read the order again with [list_column](operations.md#order) before moving the card. For `retry_key_conflict` check the original input. For `ambiguous_passage` or `passage_not_found` choose a unique match.
 - **410** means an upload expired. **413** means the request is too large. **422** includes invalid arguments. Check `error.code`, `field` and `retryable` where provided.
 - On **429**, wait before retrying. Registration allows 20 requests per minute and token exchange allows 60.

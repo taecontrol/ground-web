@@ -28,9 +28,27 @@ Usa estos nombres como herramientas MCP o rutas de la API HTTP. Lee los identifi
 - `update_card` requiere `number`, `card_version` y `change`. Elige un `kind` entre `create` con los campos de tarjeta, `state` con `state`, `assignee` con `assignee`, `date` con `due`, `clear_date`, `reference` con `external_reference` (null la borra) y `remove` para conservar solo la nota.
 - `delete_note` recibe `number`, `text_version` y `card_version` para mover la nota a la Papelera. Lee ambas versiones incluso en notas sin tarjeta. Ante `stale_version` vuelve a leer y revisa si aún corresponde el cambio.
 
+## Ordenar tarjetas {#order}
+
+Usa `list_column` con `space` y `state` de `list_spaces`. Reúne las `cards` de todas las páginas en orden. Cada tarjeta incluye `number`, `title`, `card_version` y `movement`, que identifica su último movimiento. Puedes consultar también las columnas terminadas.
+
+Para mover la tarjeta #142 entre la #12 y la #15, lee la columna de origen y la de destino si es distinta. Envía a `update_card` la versión y el `movement` de la #142 y el estado de destino. Necesitas permiso de escritura.
+
 ```json
-{"number":142,"card_version":3,"change":{"kind":"state","state":2}}
+{
+  "number": 142,
+  "card_version": 3,
+  "change": {"kind": "state", "state": 2},
+  "placement": {
+    "movement": "87d52bba-6fa0-40fb-8de5-9553d981f27f",
+    "gap": {"previous": 12, "next": 15}
+  }
+}
 ```
+
+Elige dos tarjetas consecutivas sin contar la que mueves. Usa `null` en `previous` para colocarla de primera, en `next` para colocarla al final y en ambos si la columna está vacía. Si omites `placement`, un cambio de columna la deja al final.
+
+Reordenar dentro de la misma columna cambia `movement` y conserva `card_version`. Si recibes `stale_position` o `stale_version`, o pierdes la respuesta, vuelve a leer las columnas antes de decidir si aún hace falta moverla.
 
 ## Transferir archivos {#files}
 
