@@ -14,9 +14,19 @@ Add a card to an existing note or create one in an unfinished board column. Choo
 
 ![A Ground board with cards grouped by state](/en-board-desktop.webp)
 
+## Put cards in order {#order}
+
+Everyone who opens the board sees the same order. If you can edit the Space’s notes, drag a card up or down or into another column. On a phone, hold the card until it lifts. Move it to the gap you want and release. Hold near an edge to scroll. Press Escape to cancel.
+
+You can also hold the card still until it lifts, then release. Tap the top half of another card to place yours above it, or the bottom half to place it below. Tap the selected card again to cancel.
+
+With the keyboard, focus the card title. Hold Alt and press Up or Down to move the card within its column. Alt with Left or Right moves it to the end of the next column in that direction.
+
+New and restored cards go to the end. So do cards moved by an agent, by changing state on the note or by dropping on a collapsed column. Editing the note leaves the card in place.
+
 ## Organize columns {#columns}
 
-Drag a card between columns or change its state on the note. Use List to filter cards by state, assignee or tag. Show finished cards to see completed work.
+Use List to filter cards by state, assignee or tag. Show finished cards to see completed work.
 
 Writers can add, rename and reorder states. Give each a name of up to 80 characters and a category of Pending, In progress or Finished. You can have several states in one category.
 

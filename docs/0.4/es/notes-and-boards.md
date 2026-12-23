@@ -14,9 +14,19 @@ Añade una tarjeta a una nota o créala en una columna de trabajo sin terminar. 
 
 ![Tablero de Ground con tarjetas agrupadas por estado](/es-board-desktop.webp)
 
+## Ordenar tarjetas {#order}
+
+Todos ven el mismo orden al abrir el tablero. Si puedes editar las notas del Espacio, arrastra una tarjeta hacia arriba, hacia abajo o a otra columna. En el móvil, mantén el dedo sobre la tarjeta hasta que se levante. Arrástrala hasta que se abra un hueco donde la quieres y suéltala. Acércala a un borde para desplazarte. Pulsa Esc para cancelar.
+
+También puedes mantener pulsada la tarjeta y soltarla sin moverla. Toca la mitad superior de otra tarjeta para colocar la tuya encima, o la mitad inferior para colocarla debajo. Para cancelar, vuelve a tocar la tarjeta seleccionada.
+
+Con el teclado, lleva el foco al título de la tarjeta. Mantén pulsada la tecla Alt y usa las flechas arriba o abajo para moverla dentro de su columna. Con Alt y la flecha izquierda o derecha la llevas al final de la columna de ese lado.
+
+Las tarjetas nuevas y las que vuelven de la papelera quedan al final. También quedan al final si las mueve un agente, si cambias el estado en la nota o si las sueltas en una columna plegada. Editar el texto de la nota conserva la posición.
+
 ## Organizar columnas {#columns}
 
-Arrastra una tarjeta entre columnas o cambia su estado en la nota. En Lista, filtra por estado, responsable o etiqueta. Activa la opción de mostrar las terminadas para ver el trabajo completado.
+En Lista, filtra por estado, responsable o etiqueta. Activa la opción de mostrar las terminadas para ver el trabajo completado.
 
 Quienes puedan escribir pueden añadir, renombrar y ordenar estados. Cada nombre admite hasta 80 caracteres. Elige la categoría pendiente, en curso o terminado. Varios estados pueden compartir categoría.
 

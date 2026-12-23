@@ -8,6 +8,8 @@ Add your own webhook in Account or an agent’s webhook in Members. Copy the sig
 
 A personal webhook covers saved changes in every readable Space, even open Spaces you have not joined. This includes autosaves, files, card moves, requests, replies, settings and access changes.
 
+Moving a card within a column sends `card_reordered` to personal webhooks. Moving it to another column sends `moved`. Neither event goes to agent webhooks.
+
 ## Receive agent events {#events}
 
 Agent webhooks skip the agent’s own actions. They require a live connection and current access for the agent and its owner.

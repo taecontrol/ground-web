@@ -8,6 +8,8 @@ Añade tu webhook en Tu cuenta o el de tu agente en Miembros. Copia la clave de 
 
 Tu webhook personal recibe cambios guardados en todos los Espacios que puedes leer, incluso los abiertos a los que no te has unido. Incluye guardados automáticos, archivos, movimientos de tarjetas, solicitudes, respuestas, ajustes y cambios de acceso.
 
+Mover una tarjeta dentro de su columna envía `card_reordered` a los webhooks personales. Pasarla a otra columna envía `moved`. Los webhooks de agentes no reciben ninguno de estos dos eventos.
+
 ## Recibir eventos de agentes {#events}
 
 Los webhooks de agentes omiten las acciones del propio agente. Requieren una conexión activa y acceso vigente tanto del agente como de su dueño.
