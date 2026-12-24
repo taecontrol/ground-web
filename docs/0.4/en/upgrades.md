@@ -33,7 +33,7 @@ Start only Postgres with `docker compose up -d postgres`. Before Ground starts a
 
 Read the [0.4.1 release notes](https://github.com/taecontrol/ground/releases/tag/v0.4.1) and compare the Compose file and environment settings. If you upgrade from a version before 0.4.0, also read the [0.4.0 release notes](https://github.com/taecontrol/ground/releases/tag/v0.4.0). Test the upgrade on an isolated copy first. Then run these commands in the original project directory with your existing `APP_KEY`.
 
-Stop every instance of Ground that writes to the same database before upgrading. Older versions cannot record changes to the board order. Keep them stopped during migration and restart them only after all instances are on the new version.
+Stop every instance of Ground that writes to the same database before upgrading. Versions before 0.4.0 cannot record changes to the board order. Keep them stopped during migration and restart them only after all instances are on the new version.
 
 ```sh
 git fetch --tags &&

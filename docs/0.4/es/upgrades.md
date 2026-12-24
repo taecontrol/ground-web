@@ -33,7 +33,7 @@ Inicia solo Postgres con `docker compose up -d postgres`. Antes de que Ground ar
 
 Lee las [notas de la versión 0.4.1](https://github.com/taecontrol/ground/releases/tag/v0.4.1) y compara el archivo Compose y las opciones de entorno. Si actualizas desde una versión anterior a la 0.4.0, lee también las [notas de la versión 0.4.0](https://github.com/taecontrol/ground/releases/tag/v0.4.0). Prueba la actualización en una copia aislada. Luego ejecuta estos comandos en la carpeta original del proyecto y conserva tu `APP_KEY`.
 
-Detén todas las instancias de Ground que escriben en la misma base de datos antes de actualizar. Las versiones anteriores no registran los cambios de orden. Mantén esas instancias detenidas durante la migración y arráncalas solo cuando todas usen la nueva versión.
+Detén todas las instancias de Ground que escriben en la misma base de datos antes de actualizar. Las versiones anteriores a la 0.4.0 no registran los cambios de orden. Mantén esas instancias detenidas durante la migración y arráncalas solo cuando todas usen la nueva versión.
 
 ```sh
 git fetch --tags &&
