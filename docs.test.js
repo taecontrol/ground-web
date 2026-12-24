@@ -21,7 +21,7 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
     const previous = [prefix + "/docs/0.3/", prefix + "/docs/0.2/"];
     const index = await (await fetch(origin + prefix + "/llms.txt")).text();
     for (const path of previous) assert.ok(!index.includes(path));
-    for (const [path, tag] of [[base, "v0.4.0"], [previous[0], "v0.3.0"], [previous[1], "v0.2.0"]]) {
+    for (const [path, tag] of [[base, "v0.4.1"], [previous[0], "v0.3.0"], [previous[1], "v0.2.0"]]) {
       const entry = await fetch(origin + path);
       assert.equal(entry.url, origin + path + "installation");
       const text = await entry.text();
@@ -30,7 +30,7 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
     }
     const upgrade = await (await fetch(origin + base + "upgrades.md")).text();
     const warning = upgrade.indexOf("SEMANTIC_SEARCH_ENABLED=false");
-    assert.ok(warning >= 0 && warning < upgrade.indexOf("git switch --detach v0.4.0"));
+    assert.ok(warning >= 0 && warning < upgrade.indexOf("git switch --detach v0.4.1"));
     assert.doesNotMatch(upgrade, /FETCH_HEAD|git fetch origin main/);
     for (const [path, version] of [[previous[0], "0.3.0"], [previous[1], "0.2.0"]]) {
       const names = readdirSync("dist" + path).filter(file => file.endsWith(".md"));
@@ -86,7 +86,7 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
         assert.doesNotMatch(body, /Ground 0\.4 · (Preview|Vista previa)|Ground null/);
         if (type === "text/markdown") assert.equal(body, md);
         else {
-          assert.ok(body.includes("Ground 0.4.0 Beta"));
+          assert.ok(body.includes("Ground 0.4.1 Beta"));
           assert.ok(body.includes('<html lang="' + lang + '">'));
           assert.ok(body.includes('<h1>' + md.split("\n")[0].slice(2) + '</h1>'));
           assert.match(response.headers.get("vary"), /accept/i);
@@ -130,7 +130,7 @@ for (const [lang, prefix] of [["es", "/es"], ["en", ""]]) {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth), width);
       assert.equal(await page.getByText(/Ver Markdown|View Markdown/).count(),0);
       await page.locator(".copy").first().click();
-      assert.match(await page.evaluate(()=>navigator.clipboard.readText()), /git clone --branch v0\.4\.0/);
+      assert.match(await page.evaluate(()=>navigator.clipboard.readText()), /git clone --branch v0\.4\.1/);
       if (width < 600) await page.locator(".mobile-menu").click();
       await page.locator('.chapter-nav a[href$="/configuration"]').click();
       await page.waitForURL("**" + base + "configuration");

@@ -2,7 +2,7 @@
 
 Keep the database, files and application key together when moving or updating a community.
 
-## Before you start Ground 0.4.0 {#search}
+## Before you start Ground 0.4.1 {#search}
 
 Check `SEMANTIC_SEARCH_ENABLED` in `.env` before you upgrade. Search by meaning is off by default. If you already set it to `true` and configured a provider, Ground can start sending that provider the titles and text of existing and new notes in every Space, including members-only Spaces. The provider can also receive searches as people type and queries from agents.
 
@@ -31,13 +31,13 @@ Start only Postgres with `docker compose up -d postgres`. Before Ground starts a
 
 ## Apply an update {#upgrade}
 
-Read the [0.4.0 release notes](https://github.com/taecontrol/ground/releases/tag/v0.4.0) and compare the Compose file and environment settings. Test the upgrade on an isolated copy first. Then run these commands in the original project directory with your existing `APP_KEY`.
+Read the [0.4.1 release notes](https://github.com/taecontrol/ground/releases/tag/v0.4.1) and compare the Compose file and environment settings. If you upgrade from a version before 0.4.0, also read the [0.4.0 release notes](https://github.com/taecontrol/ground/releases/tag/v0.4.0). Test the upgrade on an isolated copy first. Then run these commands in the original project directory with your existing `APP_KEY`.
 
 Stop every instance of Ground that writes to the same database before upgrading. Older versions cannot record changes to the board order. Keep them stopped during migration and restart them only after all instances are on the new version.
 
 ```sh
 git fetch --tags &&
-git switch --detach v0.4.0 &&
+git switch --detach v0.4.1 &&
 docker compose config | grep '^[[:space:]]*SEMANTIC_SEARCH_ENABLED:'
 ```
 
@@ -49,4 +49,4 @@ docker compose ps &&
 docker compose logs --tail=80 ground
 ```
 
-On startup, Ground saves the order you saw in each column. Compare the board before and after the upgrade. Check sign-in, a saved note, an attachment and an agent read. To roll back, restore the previous revision and its matching backup together. Restoring a backup loses changes made after it.
+When you upgrade from a version before 0.4.0, Ground saves the order you saw in each column on startup. Compare the board before and after the upgrade. Check sign-in, a saved note, an attachment and an agent read. To roll back, restore the previous revision and its matching backup together. Restoring a backup loses changes made after it.

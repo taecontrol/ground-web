@@ -2,7 +2,7 @@
 
 Conserva juntos la base de datos, los archivos y la clave de aplicación cuando traslades o actualices una comunidad.
 
-## Antes de iniciar Ground 0.4.0 {#search}
+## Antes de iniciar Ground 0.4.1 {#search}
 
 Revisa `SEMANTIC_SEARCH_ENABLED` en `.env` antes de actualizar. La búsqueda por significado viene desactivada. Si ya tienes el valor `true` y un proveedor configurado, Ground puede empezar a enviarle los títulos y el texto de las notas existentes y nuevas de todos los Espacios, incluso los de solo miembros. El proveedor también puede recibir las consultas de las personas mientras escriben y las de los agentes.
 
@@ -31,13 +31,13 @@ Inicia solo Postgres con `docker compose up -d postgres`. Antes de que Ground ar
 
 ## Aplicar una actualización {#upgrade}
 
-Lee las [notas de la versión 0.4.0](https://github.com/taecontrol/ground/releases/tag/v0.4.0) y compara el archivo Compose y las opciones de entorno. Prueba la actualización en una copia aislada. Luego ejecuta estos comandos en la carpeta original del proyecto y conserva tu `APP_KEY`.
+Lee las [notas de la versión 0.4.1](https://github.com/taecontrol/ground/releases/tag/v0.4.1) y compara el archivo Compose y las opciones de entorno. Si actualizas desde una versión anterior a la 0.4.0, lee también las [notas de la versión 0.4.0](https://github.com/taecontrol/ground/releases/tag/v0.4.0). Prueba la actualización en una copia aislada. Luego ejecuta estos comandos en la carpeta original del proyecto y conserva tu `APP_KEY`.
 
 Detén todas las instancias de Ground que escriben en la misma base de datos antes de actualizar. Las versiones anteriores no registran los cambios de orden. Mantén esas instancias detenidas durante la migración y arráncalas solo cuando todas usen la nueva versión.
 
 ```sh
 git fetch --tags &&
-git switch --detach v0.4.0 &&
+git switch --detach v0.4.1 &&
 docker compose config | grep '^[[:space:]]*SEMANTIC_SEARCH_ENABLED:'
 ```
 
@@ -49,4 +49,4 @@ docker compose ps &&
 docker compose logs --tail=80 ground
 ```
 
-Al arrancar, Ground guarda el orden que veías en cada columna. Compara el tablero antes y después de actualizar. Comprueba el inicio de sesión, una nota guardada, un adjunto y una lectura del agente. Para volver a la versión anterior, restaura también la copia previa a la migración. Restaurar una copia descarta los cambios posteriores.
+Si actualizas desde una versión anterior a la 0.4.0, Ground guarda al arrancar el orden que veías en cada columna. Compara el tablero antes y después de actualizar. Comprueba el inicio de sesión, una nota guardada, un adjunto y una lectura del agente. Para volver a la versión anterior, restaura también la copia previa a la migración. Restaurar una copia descarta los cambios posteriores.
