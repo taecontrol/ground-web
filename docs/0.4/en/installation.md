@@ -12,10 +12,10 @@ Compose includes PostgreSQL 18. For a shared installation, choose the [public ad
 
 ## Download Ground {#download}
 
-Clone [Ground 0.4.0 Beta](https://github.com/taecontrol/ground/releases/tag/v0.4.0) for a new installation. If you already run Ground, follow the [upgrade guide](upgrades.md) to keep your data.
+Clone [Ground 0.4.1 Beta](https://github.com/taecontrol/ground/releases/tag/v0.4.1) for a new installation. If you already run Ground, follow the [upgrade guide](upgrades.md) to keep your data.
 
 ```sh
-git clone --branch v0.4.0 https://github.com/taecontrol/ground.git
+git clone --branch v0.4.1 https://github.com/taecontrol/ground.git
 cd ground
 ```
 
